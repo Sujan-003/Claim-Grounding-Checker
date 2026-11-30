@@ -28,7 +28,7 @@ report:
 	$(PYTHON) -m eval.report
 
 review:
-	$(STREAMLIT) run eval/review_ui.py
+	PYTHONPATH=. $(STREAMLIT) run eval/review_ui.py
 
 ui:
-	$(STREAMLIT) run app/streamlit_app.py
+	PYTHONPATH=. $(STREAMLIT) run app/streamlit_app.py
