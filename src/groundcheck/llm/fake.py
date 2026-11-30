@@ -13,7 +13,10 @@ from groundcheck.text.normalize import content_stems, extract_numbers_and_units
 
 _CLAIM_BLOCK_RE = re.compile(r"<claim>\s*(.*?)\s*</claim>", re.DOTALL)
 _EVIDENCE_LINE_RE = re.compile(r"<evidence_unit\s+id=\"([^\"]+)\">\s*(.*?)\s*</evidence_unit>", re.DOTALL)
-_NEGATION_RE = re.compile(r"\b(not|no|never|cannot|can't|won't|didn't|doesn't|isn't|aren't|without|none)\b", re.IGNORECASE)
+_NEGATION_RE = re.compile(
+    r"\b(not|no|never|nor|neither|cannot|can't|won't|didn't|doesn't|isn't|aren't|without|none|non-[a-z]+)\b",
+    re.IGNORECASE,
+)
 
 
 class FakeLLMClient(LLMClient):

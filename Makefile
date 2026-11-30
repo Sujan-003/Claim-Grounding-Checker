@@ -3,7 +3,7 @@ PYTHON ?= .venv/bin/python
 PYTEST ?= .venv/bin/pytest
 STREAMLIT ?= .venv/bin/streamlit
 
-.PHONY: setup test demo eval sweep report review ui
+.PHONY: setup test models demo eval sweep report review ui
 
 setup:
 	UV_LINK_MODE=$(UV_LINK_MODE) uv venv --clear --python 3.12
@@ -11,6 +11,9 @@ setup:
 
 test:
 	$(PYTEST) -q
+
+models:
+	$(PYTHON) -m groundcheck.cli models
 
 demo:
 	$(PYTHON) -m groundcheck.cli demo

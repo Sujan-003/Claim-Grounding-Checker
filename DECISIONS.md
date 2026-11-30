@@ -39,3 +39,15 @@
 - **Decision**: Keep standard English function words (`not`, `no`, `never`, etc.) in `STOPWORDS` used by `content_stems`, rather than special-casing negation inside the stemmer.
 - **Why**: Keeps the lexical overlap baseline honest and exposes real negation-blindness failures in Phase 5, which we then solve explicitly and measurably with guards in Phase 6.
 - **Alternatives rejected**: Mixing guard logic into tokenization in Phase 1 (would invalidate the guard-free cascade baseline).
+
+## D007 — Live SDK Model Availability Verification (`make models`, 2026-11-30)
+- **Check performed**: Executed `make models` (`python -m groundcheck.cli models`), calling `google.genai.Client.models.list()` with the configured `GEMINI_API_KEY` on `2026-11-30`.
+- **Result**: `PASS` (28 models returned by SDK):
+  - `judge_model`: `gemini-3.8-flash` — **PASS** (`actions=['generateContent', 'countTokens', 'createCachedContent', 'batchGenerateContent']`)
+  - `generator_model`: `gemini-3.5-flash-lite` — **PASS** (`actions=['generateContent', 'countTokens', 'createCachedContent', 'batchGenerateContent']`)
+- **Decision**: Keep both configured IDs in `configs/default.yaml` without modification.
+
+## D008 — Untrusted-Evidence Delimiters & Verbatim Quote Verification (2026-11-30)
+- **Decision**: Wrap retrieved source passages in `<untrusted_evidence><evidence_unit id="...">...</evidence_unit></untrusted_evidence>` tags and verify in Python that `quote` is an exact character-for-character substring of a provided evidence unit (retrying once on failure, otherwise flagging `quote_verified=False`).
+- **Why**: Source passages in RAG systems come from external documents and could contain prompt injections. Explicit XML delimiters plus system instructions separate data from instructions, while verbatim quote verification catches hallucinated citations instead of blindly trusting LLM output.
+- **Alternatives rejected**: Plain concatenated evidence text without delimiters; accepting paraphrased quotes without verification.

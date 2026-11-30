@@ -66,11 +66,19 @@ class GeminiClient(LLMClient):
             raise RuntimeError(
                 "GEMINI_API_KEY is not set. Add it to .env or select the offline FakeLLM provider."
             )
-        self._client = genai.Client(api_key=resolved_key)
+        self._client = genai.Client(
+            api_key=resolved_key,
+            http_options=types.HttpOptions(
+                timeout=30_000,
+                retry_options=types.HttpRetryOptions(attempts=1),
+            ),
+        )
         self._semaphore = threading.Semaphore(concurrency)
         self._max_retries = max_retries
         self._base_backoff = base_backoff_seconds
         self._max_backoff = max_backoff_seconds
+        self.total_retries = 0
+        self.rate_limit_retries = 0
 
     def _call_api(
         self,
@@ -134,6 +142,9 @@ class GeminiClient(LLMClient):
                 if status not in _RETRYABLE_STATUS_CODES or attempt >= self._max_retries:
                     raise
                 retry_after = _parse_retry_after(exc)
+                self.total_retries += 1
+                if status == 429:
+                    self.rate_limit_retries += 1
                 exp_delay = min(self._max_backoff, self._base_backoff * (2**attempt))
                 jitter = random.uniform(0.0, 0.25 * exp_delay)
                 delay = min(self._max_backoff, max(retry_after or 0.0, exp_delay + jitter))
@@ -141,3 +152,26 @@ class GeminiClient(LLMClient):
                 time.sleep(delay)
 
         raise RuntimeError("Gemini request failed after retries") from last_err
+
+
+def list_available_models(*, api_key: str | None = None) -> list[dict[str, Any]]:
+    """Query the Gemini SDK models.list() endpoint and return normalized model metadata."""
+    load_dotenv(override=False)
+    resolved_key = api_key or os.environ.get("GEMINI_API_KEY", "").strip()
+    if not resolved_key:
+        raise RuntimeError("GEMINI_API_KEY is not set in environment or .env.")
+    client = genai.Client(api_key=resolved_key)
+    out: list[dict[str, Any]] = []
+    for m in client.models.list():
+        raw_name = getattr(m, "name", "") or ""
+        short_name = raw_name.removeprefix("models/")
+        out.append(
+            {
+                "name": short_name,
+                "raw_name": raw_name,
+                "display_name": getattr(m, "display_name", "") or "",
+                "supported_actions": list(getattr(m, "supported_actions", None) or []),
+            }
+        )
+    return out
+
