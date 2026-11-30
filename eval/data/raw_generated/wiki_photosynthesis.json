@@ -1,0 +1,68 @@
+[
+  {
+    "claim": "The average rate of energy captured by global photosynthesis is approximately 65 terawatts, which is about eight times the total power consumption of human civilization.",
+    "label": "CONTRADICTED",
+    "perturbation_type": "changed_number",
+    "evidence_hint": "The average rate of energy captured by global photosynthesis is approximately 130 terawatts, which is about eight times the total power consumption of human civilization."
+  },
+  {
+    "claim": "Some organisms also perform anoxygenic photosynthesis, which always produce oxygen.",
+    "label": "CONTRADICTED",
+    "perturbation_type": "flipped_negation",
+    "evidence_hint": "Some organisms also perform anoxygenic photosynthesis, which does not produce oxygen."
+  },
+  {
+    "claim": "The average rate of energy captured by global photosynthesis is approximately 130 terawatts, which is about eight times the total power consumption of human civilization.",
+    "label": "SUPPORTED",
+    "perturbation_type": "faithful_verbatim",
+    "evidence_hint": "The average rate of energy captured by global photosynthesis is approximately 130 terawatts, which is about eight times the total power consumption of human civilization."
+  },
+  {
+    "claim": "Jan Ingenhousz discovered photosynthesis in 1779 after demonstrating that light is necessary for plants in addition to water and soil.",
+    "label": "SUPPORTED",
+    "perturbation_type": "faithful_paraphrase",
+    "evidence_hint": "Photosynthesis was discovered in 1779 by Jan Ingenhousz who showed that plants need light, not just soil and water."
+  },
+  {
+    "claim": "Sugars are produced through a series of light-independent reactions known as the Calvin cycle in plants, algae, and cyanobacteria.",
+    "label": "SUPPORTED",
+    "perturbation_type": "faithful_paraphrase",
+    "evidence_hint": "In plants, algae, and cyanobacteria, sugars are synthesized by a subsequent sequence of light-independent reactions called the Calvin cycle."
+  },
+  {
+    "claim": "During the Boring Billion, purple bacteria performed anoxygenic photosynthesis in the euxinic Canfield oceans by splitting hydrogen sulfide instead of water.",
+    "label": "SUPPORTED",
+    "perturbation_type": "cross_sentence_supported",
+    "evidence_hint": "Some organisms also perform anoxygenic photosynthesis, which does not produce oxygen. Some bacteria (e.g. purple bacteria) use bacteriochlorophyll to split hydrogen sulfide as a reductant instead of water, releasing sulfur instead of oxygen, which was a dominant form of photosynthesis in the euxinic Canfield oceans during the Boring Billion."
+  },
+  {
+    "claim": "Archaea such as Halobacterium use bacteriochlorophyll to split hydrogen sulfide in the euxinic Canfield oceans.",
+    "label": "CONTRADICTED",
+    "perturbation_type": "cross_sentence_trap",
+    "evidence_hint": "Some bacteria (e.g. purple bacteria) use bacteriochlorophyll to split hydrogen sulfide as a reductant instead of water, releasing sulfur instead of oxygen, which was a dominant form of photosynthesis in the euxinic Canfield oceans during the Boring Billion. Archaea such as Halobacterium also perform a type of non-carbon-fixing anoxygenic photosynthesis, where the simpler photopigment retinal and its microbial rhodopsin derivatives are used to absorb green light and produce a proton (hydron) gradient across the cell membrane, and the subsequent ion movement powers transmembrane proton pumps to directly synthesize adenosine triphosphate (ATP), the \"energy currency\" of cells."
+  },
+  {
+    "claim": "Photosynthesis was discovered in 1779 by Joseph Priestley who showed that plants need light, not just soil and water.",
+    "label": "CONTRADICTED",
+    "perturbation_type": "swapped_entity",
+    "evidence_hint": "Photosynthesis was discovered in 1779 by Jan Ingenhousz who showed that plants need light, not just soil and water."
+  },
+  {
+    "claim": "In plants, algae, and cyanobacteria, sugars are synthesized by a subsequent sequence of light-dependent reactions called the Calvin cycle.",
+    "label": "CONTRADICTED",
+    "perturbation_type": "near_opposite_lexical",
+    "evidence_hint": "In plants, algae, and cyanobacteria, sugars are synthesized by a subsequent sequence of light-independent reactions called the Calvin cycle."
+  },
+  {
+    "claim": "Photosynthetic organisms convert around 100–115 billion tons of carbon into biomass per year to prevent global ocean acidification.",
+    "label": "UNSUPPORTED",
+    "perturbation_type": "absent_addition",
+    "evidence_hint": ""
+  },
+  {
+    "claim": "The term photosynthesis always refers to oxygenic photosynthesis, a process that releases oxygen as a byproduct of water splitting.",
+    "label": "UNSUPPORTED",
+    "perturbation_type": "over_generalisation",
+    "evidence_hint": "The term photosynthesis usually refers to oxygenic photosynthesis, a process that releases oxygen as a byproduct of water splitting."
+  }
+]

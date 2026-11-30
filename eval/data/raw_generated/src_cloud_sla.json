@@ -1,0 +1,68 @@
+[
+  {
+    "claim": "NimbusDB Managed Cloud Service Level Agreement (SLA v2.2)",
+    "label": "CONTRADICTED",
+    "perturbation_type": "changed_number",
+    "evidence_hint": "NimbusDB Managed Cloud Service Level Agreement (SLA v2.4)"
+  },
+  {
+    "claim": "Sandbox and free-tier developer instances are included from all uptime guarantees and do not qualify for service credits.",
+    "label": "CONTRADICTED",
+    "perturbation_type": "near_opposite_lexical",
+    "evidence_hint": "Sandbox and free-tier developer instances are excluded from all uptime guarantees and do not qualify for service credits."
+  },
+  {
+    "claim": "NimbusDB guarantees 99.95% monthly uptime for Multi-AZ production clusters and 99.9% monthly uptime for Single-AZ standard clusters.",
+    "label": "SUPPORTED",
+    "perturbation_type": "faithful_verbatim",
+    "evidence_hint": "NimbusDB guarantees 99.95% monthly uptime for Multi-AZ production clusters and 99.9% monthly uptime for Single-AZ standard clusters."
+  },
+  {
+    "claim": "Sandbox and free-tier developer instances do not qualify for service credits and are excluded from uptime guarantees.",
+    "label": "SUPPORTED",
+    "perturbation_type": "faithful_paraphrase",
+    "evidence_hint": "Sandbox and free-tier developer instances are excluded from all uptime guarantees and do not qualify for service credits."
+  },
+  {
+    "claim": "Service credits granted for SLA violations are applied exclusively to upcoming invoices rather than cash refunds.",
+    "label": "SUPPORTED",
+    "perturbation_type": "faithful_paraphrase",
+    "evidence_hint": "Credits are non-transferable and are applied strictly to future invoices; NimbusDB never issues cash refunds for SLA breaches."
+  },
+  {
+    "claim": "To receive a service credit, account administrators must open a support ticket within 15 business days following the affected month with UTC timestamps attached.",
+    "label": "SUPPORTED",
+    "perturbation_type": "cross_sentence_supported",
+    "evidence_hint": "To claim a credit, account administrators must open a support ticket within 15 business days after the end of the affected month and attach UTC timestamps of failed health checks. Requests submitted after the 15-day window are automatically declined."
+  },
+  {
+    "claim": "If Multi-AZ monthly uptime falls between 99.0% and 99.95%, the service credit increases to 25% capped at 30% of total monthly cluster charges.",
+    "label": "CONTRADICTED",
+    "perturbation_type": "cross_sentence_trap",
+    "evidence_hint": "If Multi-AZ monthly uptime falls between 99.0% and 99.95%, customers are eligible for a 10% service credit on that month's compute bill. If uptime drops below 99.0%, the credit increases to 25%, capped at 30% of total monthly cluster charges regardless of the number of incidents."
+  },
+  {
+    "claim": "To claim a credit, system auditors must open a support ticket within 15 business days after the end of the affected month.",
+    "label": "CONTRADICTED",
+    "perturbation_type": "swapped_entity",
+    "evidence_hint": "To claim a credit, account administrators must open a support ticket within 15 business days after the end of the affected month and attach UTC timestamps of failed health checks."
+  },
+  {
+    "claim": "Credits issued for SLA breaches are transferable and can be refunded as cash.",
+    "label": "CONTRADICTED",
+    "perturbation_type": "near_opposite_lexical",
+    "evidence_hint": "Credits are non-transferable and are applied strictly to future invoices; NimbusDB never issues cash refunds for SLA breaches."
+  },
+  {
+    "claim": "NimbusDB provides automated email notifications whenever health check failures occur.",
+    "label": "UNSUPPORTED",
+    "perturbation_type": "absent_addition",
+    "evidence_hint": ""
+  },
+  {
+    "claim": "All scheduled maintenance windows are excluded from monthly uptime calculations.",
+    "label": "UNSUPPORTED",
+    "perturbation_type": "over_generalisation",
+    "evidence_hint": "Monthly uptime is calculated over each calendar month in UTC, excluding scheduled maintenance windows announced at least 72 hours ahead on status.nimbusdb.example."
+  }
+]

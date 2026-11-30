@@ -1,0 +1,68 @@
+[
+  {
+    "claim": "Quiet hours across all Cedarwood residential buildings are enforced daily from 5:00 PM to 7:00 AM.",
+    "label": "CONTRADICTED",
+    "perturbation_type": "changed_number",
+    "evidence_hint": "Quiet hours across all Cedarwood residential buildings are enforced daily from 10:00 PM to 7:00 AM."
+  },
+  {
+    "claim": "During quiet hours, amplified music, power tools, and laundry machines inside units without acoustic pads are permitted.",
+    "label": "CONTRADICTED",
+    "perturbation_type": "near_opposite_lexical",
+    "evidence_hint": "During quiet hours, amplified music, power tools, and laundry machines inside units without acoustic pads are prohibited."
+  },
+  {
+    "claim": "Quiet hours across all Cedarwood residential buildings are enforced daily from 10:00 PM to 7:00 AM.",
+    "label": "SUPPORTED",
+    "perturbation_type": "faithful_verbatim",
+    "evidence_hint": "Quiet hours across all Cedarwood residential buildings are enforced daily from 10:00 PM to 7:00 AM."
+  },
+  {
+    "claim": "Tenants are allowed to have up to two indoor cats or dogs under 25 kilograms if they pay a refundable $300 deposit and $35 monthly rent.",
+    "label": "SUPPORTED",
+    "perturbation_type": "faithful_paraphrase",
+    "evidence_hint": "Residents are permitted up to 2 indoor domestic pets (cats or dogs under 25 kilograms each) upon paying a refundable $300 pet deposit plus $35 monthly pet rent; exotic reptiles and aggressive breeds listed in Addendum C are not allowed."
+  },
+  {
+    "claim": "Parking guest passes for surface visitors last a maximum of 72 hours and require submitting vehicle license plate details online.",
+    "label": "SUPPORTED",
+    "perturbation_type": "faithful_paraphrase",
+    "evidence_hint": "Guest passes for surface visitor parking are valid for up to 72 hours per visit and must be registered online with license plate details."
+  },
+  {
+    "claim": "Rent must be paid on the 1st of the month, and any payment received after 5:00 PM on the 5th incurs a $50 late fee.",
+    "label": "SUPPORTED",
+    "perturbation_type": "cross_sentence_supported",
+    "evidence_hint": "Rent is due on the 1st of each month, with a 5-day grace period ending at 5:00 PM on the 5th. Payments received after the grace period incur a flat $50 late fee."
+  },
+  {
+    "claim": "Rent payments received after the 5-day grace period constitute grounds for lease termination after one written warning.",
+    "label": "CONTRADICTED",
+    "perturbation_type": "cross_sentence_trap",
+    "evidence_hint": "Payments received after the grace period incur a flat $50 late fee. Subletting any unit for fewer than 30 consecutive days on short-term vacation platforms is strictly prohibited and constitutes grounds for lease termination after one written warning."
+  },
+  {
+    "claim": "Each one-bedroom apartment includes 1 assigned surface parking bay, while two-bedroom units include 2 bays.",
+    "label": "CONTRADICTED",
+    "perturbation_type": "swapped_entity",
+    "evidence_hint": "Each one-bedroom apartment includes 1 assigned underground parking bay, while two-bedroom units include 2 bays."
+  },
+  {
+    "claim": "Residents are permitted up to 2 indoor domestic pets upon paying a non-refundable $300 pet deposit plus $35 monthly pet rent.",
+    "label": "CONTRADICTED",
+    "perturbation_type": "near_opposite_lexical",
+    "evidence_hint": "Residents are permitted up to 2 indoor domestic pets (cats or dogs under 25 kilograms each) upon paying a refundable $300 pet deposit plus $35 monthly pet rent; exotic reptiles and aggressive breeds listed in Addendum C are not allowed."
+  },
+  {
+    "claim": "Residents can receive a $20 discount on monthly rent by enrolling in automatic bank payments.",
+    "label": "UNSUPPORTED",
+    "perturbation_type": "absent_addition",
+    "evidence_hint": ""
+  },
+  {
+    "claim": "Operating any laundry machine inside a residential unit is strictly prohibited during quiet hours.",
+    "label": "UNSUPPORTED",
+    "perturbation_type": "over_generalisation",
+    "evidence_hint": "During quiet hours, amplified music, power tools, and laundry machines inside units without acoustic pads are prohibited."
+  }
+]

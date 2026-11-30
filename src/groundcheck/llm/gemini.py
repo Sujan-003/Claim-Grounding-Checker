@@ -69,7 +69,7 @@ class GeminiClient(LLMClient):
         self._client = genai.Client(
             api_key=resolved_key,
             http_options=types.HttpOptions(
-                timeout=30_000,
+                timeout=60_000,
                 retry_options=types.HttpRetryOptions(attempts=1),
             ),
         )

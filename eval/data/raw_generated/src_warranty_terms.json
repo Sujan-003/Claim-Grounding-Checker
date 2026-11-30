@@ -1,0 +1,68 @@
+[
+  {
+    "claim": "Kestrel Audio warrants its StudioMonitor headphones and USB-C DAC amplifiers against defects in materials and workmanship for 5 years from the original retail purchase date.",
+    "label": "CONTRADICTED",
+    "perturbation_type": "changed_number",
+    "evidence_hint": "Kestrel Audio warrants its StudioMonitor headphones and USB-C DAC amplifiers against defects in materials and workmanship for 2 years from the original retail purchase date."
+  },
+  {
+    "claim": "This warranty applies solely to the original purchaser with proof of purchase from an authorized dealer and is transferable upon resale.",
+    "label": "CONTRADICTED",
+    "perturbation_type": "near_opposite_lexical",
+    "evidence_hint": "This warranty applies solely to the original purchaser with proof of purchase from an authorized dealer and is non-transferable upon resale."
+  },
+  {
+    "claim": "Standard warranty repair turnaround is 7 to 10 business days after inspection.",
+    "label": "SUPPORTED",
+    "perturbation_type": "faithful_verbatim",
+    "evidence_hint": "Standard warranty repair turnaround is 7 to 10 business days after inspection."
+  },
+  {
+    "claim": "Carrying pouches, braided cables, and replaceable ear cushions come with a shorter limited warranty of 90 days.",
+    "label": "SUPPORTED",
+    "perturbation_type": "faithful_paraphrase",
+    "evidence_hint": "Replaceable ear cushions, braided cables, and carrying pouches carry a shorter 90-day limited warranty."
+  },
+  {
+    "claim": "If a valid defect is verified, Kestrel Audio may repair the product using refurbished parts, swap it for an identical model, or provide store credit matching the original purchase price.",
+    "label": "SUPPORTED",
+    "perturbation_type": "faithful_paraphrase",
+    "evidence_hint": "When a valid defect is confirmed, Kestrel Audio may repair the unit using refurbished components, replace it with an identical model, or issue store credit equal to the original purchase price."
+  },
+  {
+    "claim": "Kestrel Audio covers StudioMonitor headphones against defects for 2 years, whereas accessories like braided cables carry a 90-day limited warranty.",
+    "label": "SUPPORTED",
+    "perturbation_type": "cross_sentence_supported",
+    "evidence_hint": "Kestrel Audio warrants its StudioMonitor headphones and USB-C DAC amplifiers against defects in materials and workmanship for 2 years from the original retail purchase date. Replaceable ear cushions, braided cables, and carrying pouches carry a shorter 90-day limited warranty."
+  },
+  {
+    "claim": "Customers inside India or the European Union must pay outbound shipping to the nearest service center in Bengaluru or Munich.",
+    "label": "CONTRADICTED",
+    "perturbation_type": "cross_sentence_trap",
+    "evidence_hint": "Customers inside India or the European Union receive prepaid return shipping labels for verified warranty claims; customers in other regions pay outbound shipping to the nearest service center in Bengaluru or Munich."
+  },
+  {
+    "claim": "Customers in other regions pay outbound shipping to the nearest service center in London or Tokyo.",
+    "label": "CONTRADICTED",
+    "perturbation_type": "swapped_entity",
+    "evidence_hint": "Customers inside India or the European Union receive prepaid return shipping labels for verified warranty claims; customers in other regions pay outbound shipping to the nearest service center in Bengaluru or Munich."
+  },
+  {
+    "claim": "The hardware warranty remains fully transferable to secondary buyers upon resale of the product.",
+    "label": "CONTRADICTED",
+    "perturbation_type": "near_opposite_lexical",
+    "evidence_hint": "This warranty applies solely to the original purchaser with proof of purchase from an authorized dealer and is non-transferable upon resale."
+  },
+  {
+    "claim": "Kestrel Audio offers an optional extended warranty program for customers who register their product online within 30 days.",
+    "label": "UNSUPPORTED",
+    "perturbation_type": "absent_addition",
+    "evidence_hint": ""
+  },
+  {
+    "claim": "When a valid defect is confirmed, Kestrel Audio always replaces the unit with an identical model.",
+    "label": "UNSUPPORTED",
+    "perturbation_type": "over_generalisation",
+    "evidence_hint": "When a valid defect is confirmed, Kestrel Audio may repair the unit using refurbished components, replace it with an identical model, or issue store credit equal to the original purchase price."
+  }
+]

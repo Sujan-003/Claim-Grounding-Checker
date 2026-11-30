@@ -1,0 +1,7 @@
+NimbusDB Managed Cloud Service Level Agreement (SLA v2.4)
+
+NimbusDB guarantees 99.95% monthly uptime for Multi-AZ production clusters and 99.9% monthly uptime for Single-AZ standard clusters. Sandbox and free-tier developer instances are excluded from all uptime guarantees and do not qualify for service credits. Monthly uptime is calculated over each calendar month in UTC, excluding scheduled maintenance windows announced at least 72 hours ahead on status.nimbusdb.example.
+
+If Multi-AZ monthly uptime falls between 99.0% and 99.95%, customers are eligible for a 10% service credit on that month's compute bill. If uptime drops below 99.0%, the credit increases to 25%, capped at 30% of total monthly cluster charges regardless of the number of incidents. Credits are non-transferable and are applied strictly to future invoices; NimbusDB never issues cash refunds for SLA breaches.
+
+To claim a credit, account administrators must open a support ticket within 15 business days after the end of the affected month and attach UTC timestamps of failed health checks. Requests submitted after the 15-day window are automatically declined.

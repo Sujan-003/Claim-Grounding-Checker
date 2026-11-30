@@ -1,0 +1,62 @@
+[
+  {
+    "claim": "The Great Barrier Reef is the world's largest coral reef system, composed of over 5,900 individual reefs and 900 islands stretching for over 2,300 kilometres (1,400 mi) over an area of approximately 344,400 square kilometres (133,000 mi2).",
+    "label": "CONTRADICTED",
+    "perturbation_type": "changed_number",
+    "evidence_hint": "The Great Barrier Reef is the world's largest coral reef system, composed of over 2,900 individual reefs and 900 islands stretching for over 2,300 kilometres (1,400 mi) over an area of approximately 344,400 square kilometres (133,000 mi2)."
+  },
+  {
+    "claim": "The Queensland National Trust named it a state icon of Queensland in 2006.",
+    "label": "SUPPORTED",
+    "perturbation_type": "faithful_verbatim",
+    "evidence_hint": "The Queensland National Trust named it a state icon of Queensland in 2006."
+  },
+  {
+    "claim": "The Great Barrier Reef is situated in the Coral Sea off the coast of Queensland.",
+    "label": "SUPPORTED",
+    "perturbation_type": "faithful_paraphrase",
+    "evidence_hint": "The reef is located in the Coral Sea, off the coast of Queensland, Australia."
+  },
+  {
+    "claim": "Tourism generates more than AUD$3 billion annually for the region.",
+    "label": "SUPPORTED",
+    "perturbation_type": "faithful_paraphrase",
+    "evidence_hint": "Tourism is an important economic activity for the region, generating over AUD$3 billion per year."
+  },
+  {
+    "claim": "Built by billions of tiny coral polyps, the Great Barrier Reef was selected as a World Heritage Site in 1981.",
+    "label": "SUPPORTED",
+    "perturbation_type": "cross_sentence_supported",
+    "evidence_hint": "This reef structure is composed of and built by billions of tiny organisms, known as coral polyps. It supports a wide diversity of life and was selected as a World Heritage Site in 1981."
+  },
+  {
+    "claim": "CNN named the Great Barrier Reef a state icon of Queensland in 1997.",
+    "label": "CONTRADICTED",
+    "perturbation_type": "cross_sentence_trap",
+    "evidence_hint": "CNN labelled it one of the Seven Natural Wonders of the World in 1997. The Queensland National Trust named it a state icon of Queensland in 2006."
+  },
+  {
+    "claim": "In November 2014, Microsoft launched Google Underwater Street View in 3D of the Great Barrier Reef.",
+    "label": "CONTRADICTED",
+    "perturbation_type": "swapped_entity",
+    "evidence_hint": "In November 2014, Google launched Google Underwater Street View in 3D of the Great Barrier Reef."
+  },
+  {
+    "claim": "The percentage of baby corals being born on the Great Barrier Reef rose drastically in 2018.",
+    "label": "CONTRADICTED",
+    "perturbation_type": "near_opposite_lexical",
+    "evidence_hint": "The percentage of baby corals being born on the Great Barrier Reef dropped drastically in 2018 and scientists are describing it as the early stage of a \"huge natural selection event unfolding\"."
+  },
+  {
+    "claim": "The Great Barrier Reef attracts over five million scuba divers every year.",
+    "label": "UNSUPPORTED",
+    "perturbation_type": "absent_addition",
+    "evidence_hint": ""
+  },
+  {
+    "claim": "The entire Great Barrier Reef is protected by the Great Barrier Reef Marine Park.",
+    "label": "UNSUPPORTED",
+    "perturbation_type": "over_generalisation",
+    "evidence_hint": "A large part of the reef is protected by the Great Barrier Reef Marine Park, which helps to limit the impact of human use, such as fishing and tourism."
+  }
+]

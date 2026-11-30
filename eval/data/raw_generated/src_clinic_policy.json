@@ -1,0 +1,68 @@
+[
+  {
+    "claim": "Regular weekday clinic hours run from 4:30 AM to 5:30 PM Monday through Friday, with urgent walk-in triage open Saturday mornings from 9:00 AM to 1:00 PM.",
+    "label": "CONTRADICTED",
+    "perturbation_type": "changed_number",
+    "evidence_hint": "Regular weekday clinic hours run from 8:30 AM to 5:30 PM Monday through Friday, with urgent walk-in triage open Saturday mornings from 9:00 AM to 1:00 PM."
+  },
+  {
+    "claim": "Cancellations made with less than 24 hours' notice and unexcused no-shows are billed a $35 missed-appointment fee, which insurance plans always cover.",
+    "label": "CONTRADICTED",
+    "perturbation_type": "flipped_negation",
+    "evidence_hint": "Cancellations made with less than 24 hours' notice and unexcused no-shows are billed a $35 missed-appointment fee, which insurance plans do not cover."
+  },
+  {
+    "claim": "Appointments canceled or rescheduled at least 24 hours in advance incur no fee.",
+    "label": "SUPPORTED",
+    "perturbation_type": "faithful_verbatim",
+    "evidence_hint": "Appointments canceled or rescheduled at least 24 hours in advance incur no fee."
+  },
+  {
+    "claim": "First-time patients need to show up twenty minutes early for their appointment to fill out insurance verification and immunization paperwork.",
+    "label": "SUPPORTED",
+    "perturbation_type": "faithful_paraphrase",
+    "evidence_hint": "New patients must arrive 20 minutes before their scheduled slot to complete immunization and insurance verification forms."
+  },
+  {
+    "claim": "Personal checks are not accepted for paying copayments during check-in.",
+    "label": "SUPPORTED",
+    "perturbation_type": "faithful_paraphrase",
+    "evidence_hint": "Copayments are due at check-in via debit card, credit card, or HSA card; personal checks are not accepted."
+  },
+  {
+    "claim": "The clinic remains closed on Sundays, but it operates urgent walk-in triage on Saturday mornings between 9:00 AM and 1:00 PM.",
+    "label": "SUPPORTED",
+    "perturbation_type": "cross_sentence_supported",
+    "evidence_hint": "Regular weekday clinic hours run from 8:30 AM to 5:30 PM Monday through Friday, with urgent walk-in triage open Saturday mornings from 9:00 AM to 1:00 PM. The clinic is closed on Sundays and federal holidays."
+  },
+  {
+    "claim": "Pediatric emergencies arriving more than 15 minutes late incur a $35 missed-appointment fee.",
+    "label": "CONTRADICTED",
+    "perturbation_type": "cross_sentence_trap",
+    "evidence_hint": "Cancellations made with less than 24 hours' notice and unexcused no-shows are billed a $35 missed-appointment fee, which insurance plans do not cover. Patients who arrive more than 15 minutes late may be asked to reschedule depending on physician availability, though pediatric emergencies are always seen without delay."
+  },
+  {
+    "claim": "Copayments are due at check-in via cash, credit card, or HSA card.",
+    "label": "CONTRADICTED",
+    "perturbation_type": "swapped_entity",
+    "evidence_hint": "Copayments are due at check-in via debit card, credit card, or HSA card; personal checks are not accepted."
+  },
+  {
+    "claim": "Missed-appointment fees incurred from late cancellations are fully covered by standard insurance plans.",
+    "label": "CONTRADICTED",
+    "perturbation_type": "near_opposite_lexical",
+    "evidence_hint": "Cancellations made with less than 24 hours' notice and unexcused no-shows are billed a $35 missed-appointment fee, which insurance plans do not cover."
+  },
+  {
+    "claim": "Patients can request an itemized billing statement directly from the online patient portal.",
+    "label": "UNSUPPORTED",
+    "perturbation_type": "absent_addition",
+    "evidence_hint": ""
+  },
+  {
+    "claim": "Lab test results are always posted to the patient portal within 3 to 5 business days.",
+    "label": "UNSUPPORTED",
+    "perturbation_type": "over_generalisation",
+    "evidence_hint": "Lab test results are usually posted to the patient portal within 3 to 5 business days, while imaging interpretations by an external radiologist can take up to 7 business days."
+  }
+]

@@ -1,0 +1,68 @@
+[
+  {
+    "claim": "Employees traveling on approved company business may book economy-class airfare for flights under 3 hours and premium economy for international flights exceeding 6 hours.",
+    "label": "CONTRADICTED",
+    "perturbation_type": "changed_number",
+    "evidence_hint": "Employees traveling on approved company business may book economy-class airfare for flights under 6 hours and premium economy for international flights exceeding 6 hours."
+  },
+  {
+    "claim": "Daily meal allowances are capped at $75 per person per day, and alcohol purchases are always eligible for reimbursement on standard client or internal trips.",
+    "label": "CONTRADICTED",
+    "perturbation_type": "flipped_negation",
+    "evidence_hint": "Daily meal allowances are capped at $75 per person per day, and alcohol purchases are never eligible for reimbursement on standard client or internal trips."
+  },
+  {
+    "claim": "All expense reports must be submitted through Expensify within 30 calendar days of trip completion.",
+    "label": "SUPPORTED",
+    "perturbation_type": "faithful_verbatim",
+    "evidence_hint": "All expense reports must be submitted through Expensify within 30 calendar days of trip completion."
+  },
+  {
+    "claim": "Personal vehicle mileage is reimbursed at 67 cents per mile based on the shorter distance between the employee's main office or home.",
+    "label": "SUPPORTED",
+    "perturbation_type": "faithful_paraphrase",
+    "evidence_hint": "Personal vehicle mileage is reimbursed at $0.67 per mile, calculated from the employee's primary office or home, whichever distance is shorter."
+  },
+  {
+    "claim": "Alcohol purchases cannot be reimbursed on standard internal or client trips.",
+    "label": "SUPPORTED",
+    "perturbation_type": "faithful_paraphrase",
+    "evidence_hint": "Daily meal allowances are capped at $75 per person per day, and alcohol purchases are never eligible for reimbursement on standard client or internal trips."
+  },
+  {
+    "claim": "Employees flying on approved business can book economy class for flights under 6 hours, but business-class upgrades require written VP pre-approval for medical reasons.",
+    "label": "SUPPORTED",
+    "perturbation_type": "cross_sentence_supported",
+    "evidence_hint": "Employees traveling on approved company business may book economy-class airfare for flights under 6 hours and premium economy for international flights exceeding 6 hours. Business-class upgrades are non-reimbursable unless pre-approved in writing by a Vice President for medical reasons."
+  },
+  {
+    "claim": "Expense reports submitted past the 30 calendar day deadline may be waived once per quarter by signing a missing-receipt affidavit.",
+    "label": "CONTRADICTED",
+    "perturbation_type": "cross_sentence_trap",
+    "evidence_hint": "All expense reports must be submitted through Expensify within 30 calendar days of trip completion. Missing receipts may sometimes be waived once per quarter for charges under $25 if the traveler signs a missing-receipt affidavit."
+  },
+  {
+    "claim": "All expense reports must be submitted through Concur within 30 calendar days of trip completion.",
+    "label": "CONTRADICTED",
+    "perturbation_type": "swapped_entity",
+    "evidence_hint": "All expense reports must be submitted through Expensify within 30 calendar days of trip completion."
+  },
+  {
+    "claim": "Alcohol purchases are eligible for reimbursement on standard client or internal trips.",
+    "label": "CONTRADICTED",
+    "perturbation_type": "near_opposite_lexical",
+    "evidence_hint": "Daily meal allowances are capped at $75 per person per day, and alcohol purchases are never eligible for reimbursement on standard client or internal trips."
+  },
+  {
+    "claim": "Employees receive a complimentary $50 daily stipend for international roaming expenses while traveling on business.",
+    "label": "UNSUPPORTED",
+    "perturbation_type": "absent_addition",
+    "evidence_hint": ""
+  },
+  {
+    "claim": "Missing receipts under $25 are always waived once per quarter if the traveler signs a missing-receipt affidavit.",
+    "label": "UNSUPPORTED",
+    "perturbation_type": "over_generalisation",
+    "evidence_hint": "Missing receipts may sometimes be waived once per quarter for charges under $25 if the traveler signs a missing-receipt affidavit."
+  }
+]

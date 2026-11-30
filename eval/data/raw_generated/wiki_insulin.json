@@ -1,0 +1,68 @@
+[
+  {
+    "claim": "In type 4 diabetes, the beta cells are destroyed by an autoimmune reaction so that insulin can no longer be synthesized or be secreted into the blood.",
+    "label": "CONTRADICTED",
+    "perturbation_type": "changed_number",
+    "evidence_hint": "In type 1 diabetes, the beta cells are destroyed by an autoimmune reaction so that insulin can no longer be synthesized or be secreted into the blood."
+  },
+  {
+    "claim": "In type 2 diabetes, the destruction of beta cells is less pronounced than in type 1, and is due to an autoimmune process.",
+    "label": "CONTRADICTED",
+    "perturbation_type": "flipped_negation",
+    "evidence_hint": "In type 2 diabetes, the destruction of beta cells is less pronounced than in type 1, and is not due to an autoimmune process."
+  },
+  {
+    "claim": "The human insulin protein is composed of 51 amino acids, and has a molecular mass of 5808 Da.",
+    "label": "SUPPORTED",
+    "perturbation_type": "faithful_verbatim",
+    "evidence_hint": "The human insulin protein is composed of 51 amino acids, and has a molecular mass of 5808 Da."
+  },
+  {
+    "claim": "Having low levels of insulin circulating in the bloodstream encourages broad catabolic processes, particularly involving stored body fat.",
+    "label": "SUPPORTED",
+    "perturbation_type": "faithful_paraphrase",
+    "evidence_hint": "Low insulin in the blood has the opposite effect, promoting widespread catabolism, especially of reserve body fat."
+  },
+  {
+    "claim": "Insulin became the very first protein to have its complete amino acid sequence determined when Frederick Sanger sequenced it in 1951.",
+    "label": "SUPPORTED",
+    "perturbation_type": "faithful_paraphrase",
+    "evidence_hint": "Frederick Sanger sequenced the amino acid structure in 1951, which made insulin the first protein to be fully sequenced."
+  },
+  {
+    "claim": "Unlike type 1 diabetes where beta cells are destroyed via an autoimmune process, beta cell destruction in type 2 diabetes is less severe and is not caused by an autoimmune reaction.",
+    "label": "SUPPORTED",
+    "perturbation_type": "cross_sentence_supported",
+    "evidence_hint": "In type 1 diabetes, the beta cells are destroyed by an autoimmune reaction so that insulin can no longer be synthesized or be secreted into the blood. In type 2 diabetes, the destruction of beta cells is less pronounced than in type 1, and is not due to an autoimmune process."
+  },
+  {
+    "claim": "Frederick Banting and Charles Best sequenced the amino acid structure of insulin isolated from dog pancreas in 1921.",
+    "label": "CONTRADICTED",
+    "perturbation_type": "cross_sentence_trap",
+    "evidence_hint": "Frederick Banting and Charles Best, working in the laboratory of John Macleod at the University of Toronto, were the first to isolate insulin from dog pancreas in 1921. Frederick Sanger sequenced the amino acid structure in 1951, which made insulin the first protein to be fully sequenced."
+  },
+  {
+    "claim": "The crystal structure of insulin in the solid state was determined by John Macleod in 1969.",
+    "label": "CONTRADICTED",
+    "perturbation_type": "swapped_entity",
+    "evidence_hint": "The crystal structure of insulin in the solid state was determined by Dorothy Hodgkin in 1969."
+  },
+  {
+    "claim": "Glucose production and secretion by the liver are strongly stimulated by high concentrations of insulin in the blood.",
+    "label": "CONTRADICTED",
+    "perturbation_type": "near_opposite_lexical",
+    "evidence_hint": "Glucose production and secretion by the liver are strongly inhibited by high concentrations of insulin in the blood."
+  },
+  {
+    "claim": "Porcine insulin was widely used to treat type 1 diabetics because it had a lower risk of causing allergic reactions than bovine insulin.",
+    "label": "UNSUPPORTED",
+    "perturbation_type": "absent_addition",
+    "evidence_hint": ""
+  },
+  {
+    "claim": "In type 2 diabetes, the accumulation of amyloid in the pancreatic islets definitely disrupts their anatomy and physiology.",
+    "label": "UNSUPPORTED",
+    "perturbation_type": "over_generalisation",
+    "evidence_hint": "Instead, there is an accumulation of amyloid in the pancreatic islets, which likely disrupts their anatomy and physiology."
+  }
+]

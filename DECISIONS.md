@@ -78,3 +78,11 @@
 - **Decision**: Implement Phase 3 `LexicalTier`, `EmbeddingTier`, and `CascadePipeline` using exact `configs/default.yaml` defaults (`t_lex_high=0.75`, `min_content_words=2`, `t_emb_high=0.78`, `t_emb_low=0.35`, `top_k=5`, `window_size=2`, `guards.enabled=false`).
 - **Why**: Establishes an honest, un-tuned `C0` cascade baseline before dataset construction (Phase 4) and failure analysis (Phase 5). Even on the 5-claim demo, running without guards immediately revealed two concrete failure modes (`c1` polarity/window blend and `c3` changed number `14` vs `30`), validating why guards belong in a measured discovery loop rather than premature guesswork.
 - **Alternatives rejected**: Hand-tuning thresholds on 5 smoke claims or adding ad-hoc guards before running the Phase 5 dev-set failure report.
+
+## D012 — Phase 4 Evaluation Corpus, Split Discipline & Resumable Generation (`2026-11-30`)
+- **Source corpus (`17` passages)**:
+  - `6` real Wikipedia articles (`CC BY-SA 4.0`, attributed in `eval/data/SOURCES.md`), including `4` passages exceeding `400` words (`wiki_apollo11`, `wiki_photosynthesis`, `wiki_insulin`, `wiki_great_barrier_reef`).
+  - `11` self-written policy/FAQ passages covering diverse domains (HR leave, cloud SLA, travel, warranty, clinic, lease, grading, EV charging, data retention, wire transfer, shipping/customs).
+  - Replaced `wiki_shinkansen` with `wiki_voyager1` after `tests/test_dataset_isolation.py` flagged `"heavy snow"` overlapping the judge few-shot example.
+- **Dev/Test Split**: Split strictly by `source_id` (`9` dev passages = `97` claims; `8` test passages = `85` claims; `182` total claims). Both splits include `3` real Wikipedia passages and stress perturbations (`cross_sentence_trap`, `changed_number`, `flipped_negation`, `near_opposite_lexical`, `over_generalisation`, `absent_addition`).
+- **Quota & Final Count Observation**: `gemini-3.6-flash` hit the free-tier daily quota (`20` requests/day) on the 18th source (`src_oss_license`). Because `17` sources (`182` claims) were already saved incrementally and satisfied all corpus targets (`15–20` sources, `150–250` claims), we finalized the `17`-source dataset (`17,165` input tokens, `15,168` output tokens across `18` `gemini-3.6-flash` cached calls) without switching models or falling back to fake data.

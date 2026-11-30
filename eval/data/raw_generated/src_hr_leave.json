@@ -1,0 +1,68 @@
+[
+  {
+    "claim": "Northstar Tech Employee Leave Policy (Effective January 4, 2026)",
+    "label": "CONTRADICTED",
+    "perturbation_type": "changed_number",
+    "evidence_hint": "Northstar Tech Employee Leave Policy (Effective January 1, 2026)"
+  },
+  {
+    "claim": "Part-time employees working at least 20 hours per week accrue annual leave on a pro-rata basis, whereas contractors and temporary interns are eligible for paid annual leave.",
+    "label": "CONTRADICTED",
+    "perturbation_type": "near_opposite_lexical",
+    "evidence_hint": "Part-time employees working at least 20 hours per week accrue annual leave on a pro-rata basis, whereas contractors and temporary interns are ineligible for paid annual leave."
+  },
+  {
+    "claim": "Full-time employees accrue 18 days of paid annual leave per calendar year, credited at 1.5 days per month.",
+    "label": "SUPPORTED",
+    "perturbation_type": "faithful_verbatim",
+    "evidence_hint": "Full-time employees accrue 18 days of paid annual leave per calendar year, credited at 1.5 days per month."
+  },
+  {
+    "claim": "Staff working full-time earn 1.5 paid vacation days each month, totaling 18 days per year.",
+    "label": "SUPPORTED",
+    "perturbation_type": "faithful_paraphrase",
+    "evidence_hint": "Full-time employees accrue 18 days of paid annual leave per calendar year, credited at 1.5 days per month."
+  },
+  {
+    "claim": "Primary caregivers are entitled to 16 weeks of fully paid parental leave after completing 6 months of continuous service.",
+    "label": "SUPPORTED",
+    "perturbation_type": "faithful_paraphrase",
+    "evidence_hint": "Parental leave provides 16 weeks of fully paid leave for primary caregivers and 6 weeks for secondary caregivers after 6 months of continuous service."
+  },
+  {
+    "claim": "Full-time employees accrue 18 days of paid annual leave per year, but unused sick days cannot be cashed out upon resignation.",
+    "label": "SUPPORTED",
+    "perturbation_type": "cross_sentence_supported",
+    "evidence_hint": "Full-time employees accrue 18 days of paid annual leave per calendar year, credited at 1.5 days per month. Employees are also granted 10 paid sick days per year, which cannot be carried over or cashed out upon resignation."
+  },
+  {
+    "claim": "Contractors working at least 20 hours per week may carry over 5 unused sick days into the first quarter.",
+    "label": "CONTRADICTED",
+    "perturbation_type": "cross_sentence_trap",
+    "evidence_hint": "Part-time employees working at least 20 hours per week accrue annual leave on a pro-rata basis, whereas contractors and temporary interns are ineligible for paid annual leave. Up to 5 unused annual leave days may carry over into the first quarter of the following year; any remaining balance above 5 days expires on March 31."
+  },
+  {
+    "claim": "Sick leave requests exceeding 3 consecutive working days require a licensed physician's note submitted to Workday within 48 hours of returning to work.",
+    "label": "CONTRADICTED",
+    "perturbation_type": "swapped_entity",
+    "evidence_hint": "Sick leave requests exceeding 3 consecutive working days require a licensed physician's note submitted to the HR portal within 48 hours of returning to work."
+  },
+  {
+    "claim": "Contractors and temporary interns are eligible for paid annual leave under the company leave policy.",
+    "label": "CONTRADICTED",
+    "perturbation_type": "near_opposite_lexical",
+    "evidence_hint": "Part-time employees working at least 20 hours per week accrue annual leave on a pro-rata basis, whereas contractors and temporary interns are ineligible for paid annual leave."
+  },
+  {
+    "claim": "Employees who work on public holidays receive double-time pay under the leave policy.",
+    "label": "UNSUPPORTED",
+    "perturbation_type": "absent_addition",
+    "evidence_hint": ""
+  },
+  {
+    "claim": "Up to 5 unused annual leave days must carry over into the first quarter of the following year.",
+    "label": "UNSUPPORTED",
+    "perturbation_type": "over_generalisation",
+    "evidence_hint": "Up to 5 unused annual leave days may carry over into the first quarter of the following year; any remaining balance above 5 days expires on March 31."
+  }
+]

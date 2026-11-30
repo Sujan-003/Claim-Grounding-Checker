@@ -1,0 +1,68 @@
+[
+  {
+    "claim": "VoltGrid DC fast chargers deliver between 75 kW and 350 kW depending on station hardware and the vehicle's onboard battery management limit.",
+    "label": "CONTRADICTED",
+    "perturbation_type": "changed_number",
+    "evidence_hint": "VoltGrid DC fast chargers deliver between 150 kW and 350 kW depending on station hardware and the vehicle's onboard battery management limit."
+  },
+  {
+    "claim": "VoltGrid stations always provide complimentary adapter cables for non-CCS2 vehicles; drivers must bring their own certified adapters.",
+    "label": "CONTRADICTED",
+    "perturbation_type": "flipped_negation",
+    "evidence_hint": "VoltGrid stations do not provide complimentary adapter cables for non-CCS2 vehicles; drivers must bring their own certified adapters."
+  },
+  {
+    "claim": "VoltGrid stations do not provide complimentary adapter cables for non-CCS2 vehicles; drivers must bring their own certified adapters.",
+    "label": "SUPPORTED",
+    "perturbation_type": "faithful_verbatim",
+    "evidence_hint": "VoltGrid stations do not provide complimentary adapter cables for non-CCS2 vehicles; drivers must bring their own certified adapters."
+  },
+  {
+    "claim": "Subscribers paying ₹499 monthly for VoltPass get a 20% reduction on DC charging fees along with exempted session initiation charges.",
+    "label": "SUPPORTED",
+    "perturbation_type": "faithful_paraphrase",
+    "evidence_hint": "Subscribers on the VoltPass Monthly plan (₹499 per month) receive a 20% discount on DC charging rates and waived session start fees."
+  },
+  {
+    "claim": "Level 2 AC charging posts run at power outputs spanning from 7.2 kW up to 11 kW.",
+    "label": "SUPPORTED",
+    "perturbation_type": "faithful_paraphrase",
+    "evidence_hint": "Level 2 AC destination posts operate at 7.2 kW to 11 kW."
+  },
+  {
+    "claim": "Standard pay-as-you-go pricing for DC charging stations is ₹22 per kWh plus 18% GST, but VoltPass Monthly subscribers receive a 20% discount on those rates.",
+    "label": "SUPPORTED",
+    "perturbation_type": "cross_sentence_supported",
+    "evidence_hint": "Standard pay-as-you-go pricing is ₹22 per kWh at DC stations and ₹14 per kWh at Level 2 posts, plus 18% GST. Subscribers on the VoltPass Monthly plan (₹499 per month) receive a 20% discount on DC charging rates and waived session start fees."
+  },
+  {
+    "claim": "To prevent charger hogging, idle fees are waived overnight between 11:00 PM and 6:00 AM at busy highway plazas.",
+    "label": "CONTRADICTED",
+    "perturbation_type": "cross_sentence_trap",
+    "evidence_hint": "To prevent charger hogging at busy highway plazas, an idle fee of ₹10 per minute begins 10 minutes after a vehicle finishes charging to 100% or hits the user's configured charge limit. Idle fees are waived overnight between 11:00 PM and 6:00 AM at urban municipal lots."
+  },
+  {
+    "claim": "Offline charging via the VoltGrid mobile app is available even when cellular signal drops, with billing synced once connectivity returns.",
+    "label": "CONTRADICTED",
+    "perturbation_type": "swapped_entity",
+    "evidence_hint": "Offline charging via RFID card is available even when cellular signal drops, with billing synced once connectivity returns."
+  },
+  {
+    "claim": "Idle fees are enforced overnight between 11:00 PM and 6:00 AM at urban municipal lots.",
+    "label": "CONTRADICTED",
+    "perturbation_type": "near_opposite_lexical",
+    "evidence_hint": "Idle fees are waived overnight between 11:00 PM and 6:00 AM at urban municipal lots."
+  },
+  {
+    "claim": "VoltGrid offers double loyalty points for charging during off-peak weekend hours.",
+    "label": "UNSUPPORTED",
+    "perturbation_type": "absent_addition",
+    "evidence_hint": ""
+  },
+  {
+    "claim": "Contactless credit card terminals are installed at all VoltGrid charging stations.",
+    "label": "UNSUPPORTED",
+    "perturbation_type": "over_generalisation",
+    "evidence_hint": "Drivers can start sessions using the VoltGrid mobile app, an RFID tap card, or contactless credit card terminals where installed."
+  }
+]

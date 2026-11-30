@@ -1,0 +1,7 @@
+Apex Meridian Bank Domestic & International Wire Transfer FAQ
+
+Domestic RTGS transfers above ₹2,00,000 settle in real time during banking hours and carry zero online fee for Premier Checking accounts, whereas Standard Savings accounts are charged ₹25 per outward RTGS transfer. NEFT transfers operate 24x7 in half-hourly settlement batches and are free online for all retail savings tiers.
+
+International SWIFT wire transfers carry a flat processing fee of $25 USD (or ₹1,500 equivalent) plus any intermediary correspondent bank charges, which vary by destination country. Same-day SWIFT processing requires submitting the transfer order before the 2:30 PM IST cutoff on a business day; orders placed after 2:30 PM are queued for the next banking day.
+
+Retail customers have a default daily outward international wire limit of $25,000, which can be temporarily raised to $100,000 at a branch with physical identity verification. Once a SWIFT wire has been released to the correspondent network, it cannot be unilaterally reversed; recall requests incur a $40 administrative fee and depend on the recipient bank's consent.

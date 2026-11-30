@@ -1,0 +1,7 @@
+Helios Analytics Customer Data Retention & Deletion Policy
+
+Helios Analytics retains raw application telemetry logs for 90 days in hot searchable storage and archives compressed audit logs in cold object storage for 365 days before permanent deletion. Billing invoices and tax records are kept for 7 years to satisfy statutory financial regulations, even after an organization closes its account.
+
+Workspace administrators can initiate full account deletion from the Security Settings panel. Once confirmed, production database records and customer PII are purged within 14 calendar days, while immutable encrypted backups expire naturally on a 30-day rolling rotation. During the initial 72-hour cool-down window after clicking Delete, an owner may cancel the deletion request; after 72 hours, the purge is irreversible.
+
+Under GDPR and CCPA data subject rights, verified end users may request an export of their personal data in JSON or CSV format, which Helios fulfills within 30 calendar days at no charge. Automated model training on customer telemetry is disabled by default and requires explicit opt-in consent from an authorized organization officer.

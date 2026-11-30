@@ -1,0 +1,62 @@
+[
+  {
+    "claim": "Voyager 4 is a space probe launched by NASA on September 5, 1977, as part of the Voyager program, to study the outer Solar System and the interstellar space beyond the Sun's heliosphere.",
+    "label": "CONTRADICTED",
+    "perturbation_type": "changed_number",
+    "evidence_hint": "Voyager 1 is a space probe launched by NASA on September 5, 1977, as part of the Voyager program, to study the outer Solar System and the interstellar space beyond the Sun's heliosphere."
+  },
+  {
+    "claim": "Voyager 1 crossed the heliopause and entered interstellar space on August 25, 2012, making it the first spacecraft to do so.",
+    "label": "SUPPORTED",
+    "perturbation_type": "faithful_verbatim",
+    "evidence_hint": "Voyager 1 crossed the heliopause and entered interstellar space on August 25, 2012, making it the first spacecraft to do so."
+  },
+  {
+    "claim": "NASA launched the space probe Voyager 1 on September 5, 1977, to explore the outer Solar System and interstellar space.",
+    "label": "SUPPORTED",
+    "perturbation_type": "faithful_paraphrase",
+    "evidence_hint": "Voyager 1 is a space probe launched by NASA on September 5, 1977, as part of the Voyager program, to study the outer Solar System and the interstellar space beyond the Sun's heliosphere."
+  },
+  {
+    "claim": "Titan exploration was prioritized because the moon was known to possess a substantial atmosphere.",
+    "label": "SUPPORTED",
+    "perturbation_type": "faithful_paraphrase",
+    "evidence_hint": "Exploration of Titan took priority because it was known to have a substantial atmosphere."
+  },
+  {
+    "claim": "Voyager 1, which was launched 16 days after Voyager 2, receives routine commands and transmits data via the NASA Deep Space Network.",
+    "label": "SUPPORTED",
+    "perturbation_type": "cross_sentence_supported",
+    "evidence_hint": "It was launched 16 days after its twin, Voyager 2. It communicates through the NASA Deep Space Network (DSN) to receive routine commands and to transmit data to Earth."
+  },
+  {
+    "claim": "As of 2026, the Plasma Wave Subsystem and magnetometer are expected to supply enough electric power to return engineering data until 2036.",
+    "label": "CONTRADICTED",
+    "perturbation_type": "cross_sentence_trap",
+    "evidence_hint": "As of 2026, two instruments are operational and returning data: the Plasma Wave Subsystem and magnetometer. Its radioisotope thermoelectric generators (RTGs) may supply enough electric power to return engineering data until 2036."
+  },
+  {
+    "claim": "Real-time distance and velocity data for Voyager 1 are provided by ESA and JPL.",
+    "label": "CONTRADICTED",
+    "perturbation_type": "swapped_entity",
+    "evidence_hint": "Real-time distance and velocity data are provided by NASA and JPL."
+  },
+  {
+    "claim": "As of November 2026, Voyager 1 is the nearest human-made object to Earth.",
+    "label": "CONTRADICTED",
+    "perturbation_type": "near_opposite_lexical",
+    "evidence_hint": "At a distance of 173.02 AU (25.9 billion km; 16.1 billion mi) as of November 2026, it is the most distant human-made object from Earth."
+  },
+  {
+    "claim": "Voyager 1 carries a Golden Record containing sounds and images selected to portray the diversity of life and culture on Earth.",
+    "label": "UNSUPPORTED",
+    "perturbation_type": "absent_addition",
+    "evidence_hint": ""
+  },
+  {
+    "claim": "Voyager 1's radioisotope thermoelectric generators will definitely supply enough electric power to return engineering data until 2036.",
+    "label": "UNSUPPORTED",
+    "perturbation_type": "over_generalisation",
+    "evidence_hint": "Its radioisotope thermoelectric generators (RTGs) may supply enough electric power to return engineering data until 2036."
+  }
+]

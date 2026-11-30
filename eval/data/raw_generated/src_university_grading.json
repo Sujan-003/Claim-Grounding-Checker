@@ -1,0 +1,62 @@
+[
+  {
+    "claim": "Final course grades are calculated on a 5.5 GPA scale: A (93-100%, 4.0), A- (90-92%, 3.7), B+ (87-89%, 3.3), B (83-86%, 3.0), C (73-76%, 2.0), D (60-69%, 1.0), and F (below 60%, 0.0).",
+    "label": "CONTRADICTED",
+    "perturbation_type": "changed_number",
+    "evidence_hint": "Final course grades are calculated on a 4.00 GPA scale: A (93-100%, 4.0), A- (90-92%, 3.7), B+ (87-89%, 3.3), B (83-86%, 3.0), C (73-76%, 2.0), D (60-69%, 1.0), and F (below 60%, 0.0)."
+  },
+  {
+    "claim": "Core major courses and honors thesis seminars are eligible for Pass/Fail election.",
+    "label": "CONTRADICTED",
+    "perturbation_type": "near_opposite_lexical",
+    "evidence_hint": "Core major courses and honors thesis seminars are ineligible for Pass/Fail election."
+  },
+  {
+    "claim": "Full-time undergraduates must maintain a cumulative GPA of at least 2.00 to remain in good academic standing.",
+    "label": "SUPPORTED",
+    "perturbation_type": "faithful_verbatim",
+    "evidence_hint": "Full-time undergraduates must maintain a cumulative GPA of at least 2.00 to remain in good academic standing."
+  },
+  {
+    "claim": "Students are not entitled to insist on having their borderline grades rounded up by their instructors.",
+    "label": "SUPPORTED",
+    "perturbation_type": "faithful_paraphrase",
+    "evidence_hint": "Instructors may round borderline percentages up by 0.5% at their discretion, but students cannot demand rounding as an entitlement."
+  },
+  {
+    "claim": "Core major classes and honors thesis seminars cannot be taken under the Pass/Fail grading option.",
+    "label": "SUPPORTED",
+    "perturbation_type": "faithful_paraphrase",
+    "evidence_hint": "Core major courses and honors thesis seminars are ineligible for Pass/Fail election."
+  },
+  {
+    "claim": "If a full-time undergraduate's cumulative GPA drops below 2.00, they face a semester of academic probation with a maximum course load of 13 credit hours.",
+    "label": "SUPPORTED",
+    "perturbation_type": "cross_sentence_supported",
+    "evidence_hint": "Full-time undergraduates must maintain a cumulative GPA of at least 2.00 to remain in good academic standing. Falling below 2.00 triggers one semester of academic probation, during which course load is capped at 13 credit hours."
+  },
+  {
+    "claim": "Falling below a cumulative GPA of 2.00 requires students to submit a written notice to the department chair within 10 business days.",
+    "label": "CONTRADICTED",
+    "perturbation_type": "cross_sentence_trap",
+    "evidence_hint": "Falling below 2.00 triggers one semester of academic probation, during which course load is capped at 13 credit hours. Grade appeals must be filed in writing with the department chair within 10 business days of final grade release."
+  },
+  {
+    "claim": "Grade appeals must be filed in writing with the university registrar within 10 business days of final grade release.",
+    "label": "CONTRADICTED",
+    "perturbation_type": "swapped_entity",
+    "evidence_hint": "Grade appeals must be filed in writing with the department chair within 10 business days of final grade release."
+  },
+  {
+    "claim": "Students may request academic probation extensions by submitting medical documentation to health services.",
+    "label": "UNSUPPORTED",
+    "perturbation_type": "absent_addition",
+    "evidence_hint": ""
+  },
+  {
+    "claim": "Instructors must round borderline percentages up by 0.5% for all students near a grade boundary.",
+    "label": "UNSUPPORTED",
+    "perturbation_type": "over_generalisation",
+    "evidence_hint": "Instructors may round borderline percentages up by 0.5% at their discretion, but students cannot demand rounding as an entitlement."
+  }
+]

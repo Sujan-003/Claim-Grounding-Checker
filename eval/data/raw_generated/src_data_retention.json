@@ -1,0 +1,68 @@
+[
+  {
+    "claim": "Helios Analytics retains raw application telemetry logs for 45 days in hot searchable storage and archives compressed audit logs in cold object storage for 365 days before permanent deletion.",
+    "label": "CONTRADICTED",
+    "perturbation_type": "changed_number",
+    "evidence_hint": "Helios Analytics retains raw application telemetry logs for 90 days in hot searchable storage and archives compressed audit logs in cold object storage for 365 days before permanent deletion."
+  },
+  {
+    "claim": "During the initial 72-hour cool-down window after clicking Delete, an owner may cancel the deletion request; after 72 hours, the purge is reversible.",
+    "label": "CONTRADICTED",
+    "perturbation_type": "near_opposite_lexical",
+    "evidence_hint": "During the initial 72-hour cool-down window after clicking Delete, an owner may cancel the deletion request; after 72 hours, the purge is irreversible."
+  },
+  {
+    "claim": "Billing invoices and tax records are kept for 7 years to satisfy statutory financial regulations, even after an organization closes its account.",
+    "label": "SUPPORTED",
+    "perturbation_type": "faithful_verbatim",
+    "evidence_hint": "Billing invoices and tax records are kept for 7 years to satisfy statutory financial regulations, even after an organization closes its account."
+  },
+  {
+    "claim": "Helios Analytics provides personal data exports in JSON or CSV format for verified end users free of charge.",
+    "label": "SUPPORTED",
+    "perturbation_type": "faithful_paraphrase",
+    "evidence_hint": "Under GDPR and CCPA data subject rights, verified end users may request an export of their personal data in JSON or CSV format, which Helios fulfills within 30 calendar days at no charge."
+  },
+  {
+    "claim": "A workspace administrator is able to begin full account deletion via the Security Settings panel.",
+    "label": "SUPPORTED",
+    "perturbation_type": "faithful_paraphrase",
+    "evidence_hint": "Workspace administrators can initiate full account deletion from the Security Settings panel."
+  },
+  {
+    "claim": "Workspace administrators can trigger account deletion in the Security Settings panel, after which customer PII and production database records are deleted within 14 calendar days.",
+    "label": "SUPPORTED",
+    "perturbation_type": "cross_sentence_supported",
+    "evidence_hint": "Workspace administrators can initiate full account deletion from the Security Settings panel. Once confirmed, production database records and customer PII are purged within 14 calendar days, while immutable encrypted backups expire naturally on a 30-day rolling rotation."
+  },
+  {
+    "claim": "Immutable encrypted backups are purged within the initial 72-hour cool-down window after an account deletion request is confirmed.",
+    "label": "CONTRADICTED",
+    "perturbation_type": "cross_sentence_trap",
+    "evidence_hint": "Once confirmed, production database records and customer PII are purged within 14 calendar days, while immutable encrypted backups expire naturally on a 30-day rolling rotation. During the initial 72-hour cool-down window after clicking Delete, an owner may cancel the deletion request; after 72 hours, the purge is irreversible."
+  },
+  {
+    "claim": "Automated model training on customer telemetry is disabled by default and requires explicit opt-in consent from a verified end user.",
+    "label": "CONTRADICTED",
+    "perturbation_type": "swapped_entity",
+    "evidence_hint": "Automated model training on customer telemetry is disabled by default and requires explicit opt-in consent from an authorized organization officer."
+  },
+  {
+    "claim": "After the initial 72-hour cool-down window passes following a deletion request, the account purge is reversible.",
+    "label": "CONTRADICTED",
+    "perturbation_type": "near_opposite_lexical",
+    "evidence_hint": "During the initial 72-hour cool-down window after clicking Delete, an owner may cancel the deletion request; after 72 hours, the purge is irreversible."
+  },
+  {
+    "claim": "Helios Analytics automatically encrypts raw application telemetry logs using AES-256 before storing them in hot searchable storage.",
+    "label": "UNSUPPORTED",
+    "perturbation_type": "absent_addition",
+    "evidence_hint": ""
+  },
+  {
+    "claim": "Automated model training on customer telemetry is strictly prohibited for all Helios Analytics accounts under all circumstances.",
+    "label": "UNSUPPORTED",
+    "perturbation_type": "over_generalisation",
+    "evidence_hint": "Automated model training on customer telemetry is disabled by default and requires explicit opt-in consent from an authorized organization officer."
+  }
+]

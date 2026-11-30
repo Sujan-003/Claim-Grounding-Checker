@@ -1,0 +1,62 @@
+[
+  {
+    "claim": "Applications that always require reliable data stream service may use the User Datagram Protocol (UDP) instead, which provides a connectionless datagram service that prioritizes time over reliability.",
+    "label": "CONTRADICTED",
+    "perturbation_type": "flipped_negation",
+    "evidence_hint": "Applications that do not require reliable data stream service may use the User Datagram Protocol (UDP) instead, which provides a connectionless datagram service that prioritizes time over reliability."
+  },
+  {
+    "claim": "SSL/TLS often runs on top of TCP.",
+    "label": "SUPPORTED",
+    "perturbation_type": "faithful_verbatim",
+    "evidence_hint": "SSL/TLS often runs on top of TCP."
+  },
+  {
+    "claim": "TCP operates within the transport layer of the TCP/IP protocol suite.",
+    "label": "SUPPORTED",
+    "perturbation_type": "faithful_paraphrase",
+    "evidence_hint": "Major internet applications such as the World Wide Web, email, remote administration, file transfer and streaming media rely on TCP, which is part of the transport layer of the TCP/IP suite."
+  },
+  {
+    "claim": "To establish a connection, the sender and receiver rely on a three-way handshake procedure.",
+    "label": "SUPPORTED",
+    "perturbation_type": "faithful_paraphrase",
+    "evidence_hint": "TCP is connection-oriented, meaning that sender and receiver first need to establish a connection based on agreed parameters; they do this through a three-way handshake procedure."
+  },
+  {
+    "claim": "Major applications such as email rely on TCP, which uses a three-way handshake to establish a connection-oriented communication stream.",
+    "label": "SUPPORTED",
+    "perturbation_type": "cross_sentence_supported",
+    "evidence_hint": "Major internet applications such as the World Wide Web, email, remote administration, file transfer and streaming media rely on TCP, which is part of the transport layer of the TCP/IP suite. TCP is connection-oriented, meaning that sender and receiver first need to establish a connection based on agreed parameters; they do this through a three-way handshake procedure."
+  },
+  {
+    "claim": "The User Datagram Protocol (UDP) employs network congestion avoidance to prioritize time over reliability.",
+    "label": "CONTRADICTED",
+    "perturbation_type": "cross_sentence_trap",
+    "evidence_hint": "Applications that do not require reliable data stream service may use the User Datagram Protocol (UDP) instead, which provides a connectionless datagram service that prioritizes time over reliability. TCP employs network congestion avoidance."
+  },
+  {
+    "claim": "Major internet applications like email and file transfer rely on TCP, which belongs to the application layer of the TCP/IP suite.",
+    "label": "CONTRADICTED",
+    "perturbation_type": "swapped_entity",
+    "evidence_hint": "Major internet applications such as the World Wide Web, email, remote administration, file transfer and streaming media rely on TCP, which is part of the transport layer of the TCP/IP suite."
+  },
+  {
+    "claim": "TCP is connectionless, meaning sender and receiver do not need to establish agreed parameters prior to communication.",
+    "label": "CONTRADICTED",
+    "perturbation_type": "near_opposite_lexical",
+    "evidence_hint": "TCP is connection-oriented, meaning that sender and receiver first need to establish a connection based on agreed parameters; they do this through a three-way handshake procedure."
+  },
+  {
+    "claim": "TCP was originally invented by Vint Cerf and Bob Kahn during the 1970s.",
+    "label": "UNSUPPORTED",
+    "perturbation_type": "absent_addition",
+    "evidence_hint": ""
+  },
+  {
+    "claim": "Today, TCP remains the core protocol for all Internet communication, ensuring reliable data transfer across diverse networks.",
+    "label": "UNSUPPORTED",
+    "perturbation_type": "over_generalisation",
+    "evidence_hint": "Today, TCP remains a core protocol for most Internet communication, ensuring reliable data transfer across diverse networks."
+  }
+]

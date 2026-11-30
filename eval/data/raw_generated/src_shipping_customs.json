@@ -1,0 +1,68 @@
+[
+  {
+    "claim": "Orders placed before 4:00 PM EST Monday through Friday usually ship the same business day from our Montreal warehouse.",
+    "label": "CONTRADICTED",
+    "perturbation_type": "changed_number",
+    "evidence_hint": "Orders placed before 1:00 PM EST Monday through Friday usually ship the same business day from our Montreal warehouse."
+  },
+  {
+    "claim": "Boreal Outfitters ships international orders on a Delivered Duty Unpaid (DDU) basis, meaning local customs duties, VAT, and brokerage fees are the customer's responsibility upon delivery and are refundable if a parcel is refused.",
+    "label": "CONTRADICTED",
+    "perturbation_type": "near_opposite_lexical",
+    "evidence_hint": "Boreal Outfitters ships international orders on a Delivered Duty Unpaid (DDU) basis, meaning local customs duties, VAT, and brokerage fees are the customer's responsibility upon delivery and are non-refundable if a parcel is refused."
+  },
+  {
+    "claim": "Damaged-in-transit claims must include photos of the outer carton and be reported within 7 calendar days of carrier delivery confirmation.",
+    "label": "SUPPORTED",
+    "perturbation_type": "faithful_verbatim",
+    "evidence_hint": "Damaged-in-transit claims must include photos of the outer carton and be reported within 7 calendar days of carrier delivery confirmation."
+  },
+  {
+    "claim": "Regardless of the order total, express air courier costs $22 CAD and takes 1 to 2 business days to arrive.",
+    "label": "SUPPORTED",
+    "perturbation_type": "faithful_paraphrase",
+    "evidence_hint": "Express air courier arrives in 1 to 2 business days for $22 CAD regardless of order total."
+  },
+  {
+    "claim": "Customers receiving international orders are responsible for paying local brokerage fees, VAT, and customs duties.",
+    "label": "SUPPORTED",
+    "perturbation_type": "faithful_paraphrase",
+    "evidence_hint": "Boreal Outfitters ships international orders on a Delivered Duty Unpaid (DDU) basis, meaning local customs duties, VAT, and brokerage fees are the customer's responsibility upon delivery and are non-refundable if a parcel is refused."
+  },
+  {
+    "claim": "International shipments dispatched to the United States, United Kingdom, and Japan via DHL Express are sent on a Delivered Duty Unpaid basis.",
+    "label": "SUPPORTED",
+    "perturbation_type": "cross_sentence_supported",
+    "evidence_hint": "International shipments to the United States, United Kingdom, and Japan ship via DHL Express in 4 to 8 business days. Boreal Outfitters ships international orders on a Delivered Duty Unpaid (DDU) basis, meaning local customs duties, VAT, and brokerage fees are the customer's responsibility upon delivery and are non-refundable if a parcel is refused."
+  },
+  {
+    "claim": "Pressurized bear-spray canisters ship to international destinations via DHL Express in 4 to 8 business days.",
+    "label": "CONTRADICTED",
+    "perturbation_type": "cross_sentence_trap",
+    "evidence_hint": "International shipments to the United States, United Kingdom, and Japan ship via DHL Express in 4 to 8 business days. Lithium-ion headlamp battery packs and pressurized bear-spray canisters cannot be shipped via air freight or outside mainland Canada due to aviation safety rules."
+  },
+  {
+    "claim": "Orders placed before 1:00 PM EST Monday through Friday usually ship the same business day from our Vancouver warehouse.",
+    "label": "CONTRADICTED",
+    "perturbation_type": "swapped_entity",
+    "evidence_hint": "Orders placed before 1:00 PM EST Monday through Friday usually ship the same business day from our Montreal warehouse."
+  },
+  {
+    "claim": "Local customs duties, VAT, and brokerage fees are refundable if an international parcel is refused.",
+    "label": "CONTRADICTED",
+    "perturbation_type": "near_opposite_lexical",
+    "evidence_hint": "Boreal Outfitters ships international orders on a Delivered Duty Unpaid (DDU) basis, meaning local customs duties, VAT, and brokerage fees are the customer's responsibility upon delivery and are non-refundable if a parcel is refused."
+  },
+  {
+    "claim": "Boreal Outfitters provides free return shipping labels for all domestic orders within Canada.",
+    "label": "UNSUPPORTED",
+    "perturbation_type": "absent_addition",
+    "evidence_hint": ""
+  },
+  {
+    "claim": "Orders placed before 1:00 PM EST Monday through Friday always ship the same business day from the Montreal warehouse.",
+    "label": "UNSUPPORTED",
+    "perturbation_type": "over_generalisation",
+    "evidence_hint": "Orders placed before 1:00 PM EST Monday through Friday usually ship the same business day from our Montreal warehouse."
+  }
+]

@@ -1,0 +1,68 @@
+[
+  {
+    "claim": "Domestic RTGS transfers above ₹5,00,000 settle in real time during banking hours and carry zero online fee for Premier Checking accounts, whereas Standard Savings accounts are charged ₹25 per outward RTGS transfer.",
+    "label": "CONTRADICTED",
+    "perturbation_type": "changed_number",
+    "evidence_hint": "Domestic RTGS transfers above ₹2,00,000 settle in real time during banking hours and carry zero online fee for Premier Checking accounts, whereas Standard Savings accounts are charged ₹25 per outward RTGS transfer."
+  },
+  {
+    "claim": "Once a SWIFT wire has been released to the correspondent network, it can be unilaterally reversed; recall requests incur a $40 administrative fee and depend on the recipient bank's consent.",
+    "label": "CONTRADICTED",
+    "perturbation_type": "flipped_negation",
+    "evidence_hint": "Once a SWIFT wire has been released to the correspondent network, it cannot be unilaterally reversed; recall requests incur a $40 administrative fee and depend on the recipient bank's consent."
+  },
+  {
+    "claim": "NEFT transfers operate 24x7 in half-hourly settlement batches and are free online for all retail savings tiers.",
+    "label": "SUPPORTED",
+    "perturbation_type": "faithful_verbatim",
+    "evidence_hint": "NEFT transfers operate 24x7 in half-hourly settlement batches and are free online for all retail savings tiers."
+  },
+  {
+    "claim": "Domestic RTGS transfers exceeding ₹2,00,000 incur no online fees for Premier Checking account holders.",
+    "label": "SUPPORTED",
+    "perturbation_type": "faithful_paraphrase",
+    "evidence_hint": "Domestic RTGS transfers above ₹2,00,000 settle in real time during banking hours and carry zero online fee for Premier Checking accounts, whereas Standard Savings accounts are charged ₹25 per outward RTGS transfer."
+  },
+  {
+    "claim": "Submitting an international SWIFT transfer order prior to the 2:30 PM IST cutoff on a business day is required for same-day processing.",
+    "label": "SUPPORTED",
+    "perturbation_type": "faithful_paraphrase",
+    "evidence_hint": "Same-day SWIFT processing requires submitting the transfer order before the 2:30 PM IST cutoff on a business day; orders placed after 2:30 PM are queued for the next banking day."
+  },
+  {
+    "claim": "International SWIFT wire transfers carry a flat $25 USD processing fee, and retail customers face a default daily outward limit of $25,000 for such transfers.",
+    "label": "SUPPORTED",
+    "perturbation_type": "cross_sentence_supported",
+    "evidence_hint": "International SWIFT wire transfers carry a flat processing fee of $25 USD (or ₹1,500 equivalent) plus any intermediary correspondent bank charges, which vary by destination country. Retail customers have a default daily outward international wire limit of $25,000, which can be temporarily raised to $100,000 at a branch with physical identity verification."
+  },
+  {
+    "claim": "Retail customers can temporarily raise their daily outward international transfer limit to $100,000 by paying a $40 administrative fee.",
+    "label": "CONTRADICTED",
+    "perturbation_type": "cross_sentence_trap",
+    "evidence_hint": "Retail customers have a default daily outward international wire limit of $25,000, which can be temporarily raised to $100,000 at a branch with physical identity verification. Once a SWIFT wire has been released to the correspondent network, it cannot be unilaterally reversed; recall requests incur a $40 administrative fee and depend on the recipient bank's consent."
+  },
+  {
+    "claim": "Standard Savings accounts carry zero online fees for outward domestic RTGS transfers above ₹2,00,000.",
+    "label": "CONTRADICTED",
+    "perturbation_type": "swapped_entity",
+    "evidence_hint": "Domestic RTGS transfers above ₹2,00,000 settle in real time during banking hours and carry zero online fee for Premier Checking accounts, whereas Standard Savings accounts are charged ₹25 per outward RTGS transfer."
+  },
+  {
+    "claim": "Once an international SWIFT wire has been released to the correspondent network, it can be unilaterally reversed by the sender.",
+    "label": "CONTRADICTED",
+    "perturbation_type": "near_opposite_lexical",
+    "evidence_hint": "Once a SWIFT wire has been released to the correspondent network, it cannot be unilaterally reversed; recall requests incur a $40 administrative fee and depend on the recipient bank's consent."
+  },
+  {
+    "claim": "SWIFT wire transfers submitted on weekends are processed with a discounted processing fee of $15 USD.",
+    "label": "UNSUPPORTED",
+    "perturbation_type": "absent_addition",
+    "evidence_hint": ""
+  },
+  {
+    "claim": "Retail customers who present physical identity verification at a branch are always granted an international wire limit increase to $100,000.",
+    "label": "UNSUPPORTED",
+    "perturbation_type": "over_generalisation",
+    "evidence_hint": "Retail customers have a default daily outward international wire limit of $25,000, which can be temporarily raised to $100,000 at a branch with physical identity verification."
+  }
+]

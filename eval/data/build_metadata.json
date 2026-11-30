@@ -1,0 +1,66 @@
+{
+  "mode": "LIVE / gemini-3.6-flash",
+  "dataset_version": "v1",
+  "generator_model": "gemini-3.6-flash",
+  "judge_model_configured": "gemini-3.5-flash-lite",
+  "config_hash": "39c86e7150c1",
+  "run_date_utc": "2026-11-30T08:00:20.789051+00:00",
+  "package_versions": {
+    "groundcheck": "0.1.0",
+    "google-genai": "3.6.1",
+    "pydantic": "2.14.4"
+  },
+  "skipped_cached_sources": 17,
+  "generation_cost": {
+    "llm_calls": 0,
+    "cache_hits": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "token_source": "none",
+    "total_latency_ms": 0.0
+  },
+  "total_retries": 0,
+  "rate_limit_retries": 0,
+  "counts": {
+    "dev": {
+      "total": 97,
+      "by_label": {
+        "CONTRADICTED": 43,
+        "SUPPORTED": 36,
+        "UNSUPPORTED": 18
+      },
+      "by_perturbation": {
+        "changed_number": 8,
+        "faithful_verbatim": 9,
+        "faithful_paraphrase": 18,
+        "cross_sentence_supported": 9,
+        "cross_sentence_trap": 9,
+        "swapped_entity": 9,
+        "near_opposite_lexical": 13,
+        "absent_addition": 9,
+        "over_generalisation": 9,
+        "flipped_negation": 4
+      }
+    },
+    "test": {
+      "total": 85,
+      "by_label": {
+        "CONTRADICTED": 37,
+        "SUPPORTED": 32,
+        "UNSUPPORTED": 16
+      },
+      "by_perturbation": {
+        "changed_number": 8,
+        "faithful_verbatim": 8,
+        "faithful_paraphrase": 16,
+        "cross_sentence_supported": 8,
+        "cross_sentence_trap": 8,
+        "swapped_entity": 8,
+        "near_opposite_lexical": 10,
+        "absent_addition": 8,
+        "over_generalisation": 8,
+        "flipped_negation": 3
+      }
+    }
+  }
+}
