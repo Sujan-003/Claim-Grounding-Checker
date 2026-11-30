@@ -1,0 +1,52 @@
+project:
+  name: groundcheck
+  dataset_version: v1
+
+llm:
+  provider: gemini          # "gemini" or "fake"
+  judge_model: gemini-3.8-flash
+  generator_model: gemini-3.5-flash-lite
+  temperature: 0.0
+  max_output_tokens: 512
+  concurrency: 2            # Free-tier friendly default
+  max_retries: 5
+  base_backoff_seconds: 1.0
+  max_backoff_seconds: 60.0
+  cache_dir: .cache/llm
+
+embeddings:
+  model_name: all-MiniLM-L6-v2
+  cache_dir: .cache/embeddings
+  batch_size: 32
+
+text:
+  sentence_splitter: pysbd  # "pysbd" or "regex"
+  stemmer: snowball
+  use_llm_claim_decomposer: false
+
+evidence:
+  window_size: 2
+  top_k: 5
+
+tiers:
+  enabled:
+    - lexical
+    - embedding
+    - llm_judge
+  lexical:
+    t_lex_high: 0.75
+    min_content_words: 2
+  embedding:
+    t_emb_high: 0.78
+    t_emb_low: 0.35
+  llm_judge:
+    max_quote_retries: 1
+    max_json_retries: 1
+
+guards:
+  enabled: false            # Phase 3 ships without guards; Phase 6 enables one by one
+  numbers_units: false
+  dates_times: false
+  named_entities: false
+  negation_parity: false
+  quantifiers_modality: false

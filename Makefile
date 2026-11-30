@@ -1,0 +1,31 @@
+UV_LINK_MODE ?= copy
+PYTHON ?= .venv/bin/python
+PYTEST ?= .venv/bin/pytest
+STREAMLIT ?= .venv/bin/streamlit
+
+.PHONY: setup test demo eval sweep report review ui
+
+setup:
+	UV_LINK_MODE=$(UV_LINK_MODE) uv venv --clear --python 3.12
+	UV_LINK_MODE=$(UV_LINK_MODE) uv pip install -e ".[dev]"
+
+test:
+	$(PYTEST) -q
+
+demo:
+	$(PYTHON) -m groundcheck.cli demo
+
+eval:
+	$(PYTHON) -m eval.run_eval
+
+sweep:
+	$(PYTHON) -m eval.sweep
+
+report:
+	$(PYTHON) -m eval.report
+
+review:
+	$(STREAMLIT) run eval/review_ui.py
+
+ui:
+	$(STREAMLIT) run app/streamlit_app.py
