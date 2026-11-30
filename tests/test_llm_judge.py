@@ -12,6 +12,7 @@ from groundcheck.config import load_config
 from groundcheck.evidence import build_evidence_units
 from groundcheck.llm.cache import DiskLLMCache
 from groundcheck.llm.fake import FakeLLMClient
+from groundcheck.rubric import LABELING_RUBRIC
 from groundcheck.schemas import Claim, TierDecisionType, Verdict
 from groundcheck.tiers.base import EvidenceIndex, TierContext
 from groundcheck.tiers.llm_judge import JUDGE_SYSTEM_INSTRUCTION, LLMJudgeTier, build_judge_prompt
@@ -127,3 +128,39 @@ def test_prompt_injection_delimiter_wrapping(tmp_path: Path) -> None:
     outcome = judge.decide(claim, index, ctx)
     assert outcome.verdict == Verdict.CONTRADICTED
     assert "<untrusted_evidence>" in ctx.debug_records[0]["prompt"]
+    assert LABELING_RUBRIC in JUDGE_SYSTEM_INSTRUCTION
+
+
+def test_quote_verification_counts_only_non_empty_quotes(tmp_path: Path) -> None:
+    cfg = load_config()
+    units = build_evidence_units({"p": "Refunds are allowed within 30 days of purchase."})
+    index = EvidenceIndex(units, MockEmbedder())
+
+    supported = json.dumps(
+        {
+            "verdict": "SUPPORTED",
+            "evidence_ids": ["p::s0"],
+            "quote": "Refunds are allowed within 30 days of purchase.",
+            "reason": "Exact match.",
+        }
+    )
+    unsupported = json.dumps(
+        {
+            "verdict": "UNSUPPORTED",
+            "evidence_ids": [],
+            "quote": "",
+            "reason": "Not mentioned.",
+        }
+    )
+    client = FakeLLMClient(cache=DiskLLMCache(tmp_path / "c4"), scripted_outputs=[supported, unsupported])
+    judge = LLMJudgeTier(client)
+
+    out1 = judge.decide(_make_claim("Refunds are allowed within 30 days."), index, TierContext(config=cfg))
+    out2 = judge.decide(_make_claim("Warranty lasts 5 years."), index, TierContext(config=cfg))
+
+    assert out1.quote_verified is True
+    assert out2.quote_verified is None
+    assert judge.total_judgments == 2
+    assert judge.quote_verification_n == 1
+    assert judge.quote_verified_count == 1
+    assert judge.quote_verified_rate == 1.0

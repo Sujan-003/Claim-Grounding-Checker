@@ -65,3 +65,11 @@
   2. Spreading workload across two distinct models helps stay within free-tier per-model rate limits.
   3. Keeping the dataset generator (`gemini-3.6-flash`) distinct from the judge (`gemini-3.5-flash-lite`) avoids self-preference bias.
 - **Trade-off**: A lite judge (`gemini-3.5-flash-lite`) may be slightly weaker on subtle semantic contradictions or nuanced paraphrases than a larger Flash model. We accept this trade-off for reliable availability and low latency, and keep both IDs configurable in `configs/default.yaml`.
+
+## D010 — Claim Labeling Policy & Rubric (`2026-11-30`)
+- **Decision**: Adopt a single canonical labeling rubric shared verbatim by `JUDGE_SYSTEM_INSTRUCTION` and the human label-review UI (`src/groundcheck/rubric.py`):
+  - **SUPPORTED**: Everything the claim asserts is stated in, or directly implied by, the evidence. A claim may be less detailed than the source; omitting a qualifier or condition does NOT make it unsupported.
+  - **UNSUPPORTED**: The claim asserts something not found in the evidence, or strengthens the source (e.g., `"may"` -> `"must"`, `"sometimes"` -> `"always"`, or adds a new fact, number, entity, or reason).
+  - **CONTRADICTED**: The evidence states the opposite or a different value (changed number, swapped entity, flipped negation).
+- **Why**: Observed in the Phase 2 smoke test that without an explicit rule on omitted qualifiers, `gemini-3.5-flash-lite` marked a less-detailed true claim (`"Customers can request a full refund within 30 days of purchase."`) as `UNSUPPORTED` because the source also had `"if the item is unused"`. Writing the rubric once in `rubric.py` keeps the judge prompt and human review labels aligned.
+- **Alternatives rejected**: Treating every omitted condition as `UNSUPPORTED` (penalizes valid high-level summaries and diverges from human expectations).
