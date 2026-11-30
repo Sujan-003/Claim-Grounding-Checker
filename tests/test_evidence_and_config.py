@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from groundcheck.cli import run_demo_skeleton
+from groundcheck.cli import run_cascade_demo
 from groundcheck.config import config_hash, load_config
 from groundcheck.evidence import build_evidence_units
 
@@ -31,8 +31,8 @@ def test_build_evidence_units_windows() -> None:
     assert doc1_units[3].text == "First sentence. Second sentence."
 
 
-def test_cli_demo_skeleton_offline() -> None:
-    out = run_demo_skeleton(offline=True)
+def test_cli_demo_offline() -> None:
+    out = run_cascade_demo(offline=True)
     assert out["mode"] == "OFFLINE / FAKE LLM"
-    assert len(out["claims"]) == 2
-    assert len(out["evidence_units"]) == 3
+    assert len(out["claims"]) == 5
+    assert out["b2_llm_calls"] == 5

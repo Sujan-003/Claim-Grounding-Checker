@@ -73,3 +73,8 @@
   - **CONTRADICTED**: The evidence states the opposite or a different value (changed number, swapped entity, flipped negation).
 - **Why**: Observed in the Phase 2 smoke test that without an explicit rule on omitted qualifiers, `gemini-3.5-flash-lite` marked a less-detailed true claim (`"Customers can request a full refund within 30 days of purchase."`) as `UNSUPPORTED` because the source also had `"if the item is unused"`. Writing the rubric once in `rubric.py` keeps the judge prompt and human review labels aligned.
 - **Alternatives rejected**: Treating every omitted condition as `UNSUPPORTED` (penalizes valid high-level summaries and diverges from human expectations).
+
+## D011 — Cascade v0 Shipped Without Guards or Threshold Tuning (2026-11-30)
+- **Decision**: Implement Phase 3 `LexicalTier`, `EmbeddingTier`, and `CascadePipeline` using exact `configs/default.yaml` defaults (`t_lex_high=0.75`, `min_content_words=2`, `t_emb_high=0.78`, `t_emb_low=0.35`, `top_k=5`, `window_size=2`, `guards.enabled=false`).
+- **Why**: Establishes an honest, un-tuned `C0` cascade baseline before dataset construction (Phase 4) and failure analysis (Phase 5). Even on the 5-claim demo, running without guards immediately revealed two concrete failure modes (`c1` polarity/window blend and `c3` changed number `14` vs `30`), validating why guards belong in a measured discovery loop rather than premature guesswork.
+- **Alternatives rejected**: Hand-tuning thresholds on 5 smoke claims or adding ad-hoc guards before running the Phase 5 dev-set failure report.

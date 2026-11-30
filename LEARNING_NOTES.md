@@ -88,3 +88,41 @@ Separating the core library (`src/groundcheck/`) from the evaluation suite (`eva
 - **Verbatim substring**: An exact, character-for-character match inside the source text with zero paraphrasing or edits.
 - **Repair retry**: Automatically re-prompting the LLM once with its malformed output and the validation error so it can fix syntax/schema mistakes.
 - **B2 baseline**: The "LLM judges every claim" baseline (no cheap lexical or embedding shortcuts), used as the reference point for both accuracy and LLM cost.
+
+
+---
+
+## Phase 3 — Lexical Tier, Embedding Tier & Cascade v0 (Without Guards)
+
+### (a) What was built and why
+1. **Tier 1 — Lexical (`tiers/lexical.py`)**: Measures what fraction of a claim's stemmed content words appear in the best evidence unit. If coverage `>= 0.75` (`t_lex_high`), it decides `SUPPORTED` immediately with zero embeddings/LLM needed; otherwise it returns `ABSTAIN`. It **never** emits `UNSUPPORTED` or `CONTRADICTED`, because a valid paraphrase using synonyms has low word overlap.
+2. **Tier 2 — Embedding (`tiers/embedding.py`)**: Uses `all-MiniLM-L6-v2` cosine similarity against retrieved evidence units. High similarity (`>= 0.78`) decides `SUPPORTED`, very low similarity (`<= 0.35`) decides `UNSUPPORTED` (`no_evidence_found`), and anything in between (`0.35–0.78`) returns `ABSTAIN` and escalates to the LLM judge. It **never** emits `CONTRADICTED`.
+3. **Cascade Pipeline (`pipeline.py`)**: Loops through configured tiers in order (`lexical -> embedding -> llm_judge`), records every tier's scores and reason in `trace`, and stops at the first `DECIDED`. Any new tier (such as an NLI cross-encoder) can be plugged into `TIER_REGISTRY` without modifying pipeline logic.
+
+#### Plain-language explanation of the 2 cheap-tier mistakes in the Phase 3 Demo
+In the 5-claim demo, Cascade v0 cut LLM calls from `5` to `1` (`80%` saved), agreed with the cached LLM judge on `c0`, `c2`, and `c4`, and **disagreed** on `c1` and `c3`:
+- **Mistake 1 (`c1`: *"Digital gift cards are refundable."* -> Lexical said `SUPPORTED` [1.000], Judge said `CONTRADICTED`)**:
+  Lexical coverage asks *"do the claim's words appear in the evidence?"* — it does not understand negation (`non-refundable` vs `refundable`). Worse, our 2-sentence sliding window `refund_policy::s0-1` paired *"refund"* from sentence 0 with *"Digital gift cards"* from sentence 1, giving `4/4 = 1.000` coverage! Even the embedding model scored `0.8436` on `s1`, because `"refundable"` and `"non-refundable"` discuss the exact same topic and sit close together in embedding space.
+- **Mistake 2 (`c3`: *"Customers can request a full refund within 14 days of purchase."* -> Lexical said `SUPPORTED` [0.875], Judge said `CONTRADICTED`)**:
+  7 out of 8 content words in `c3` match the source (`7/8 = 0.875 >= 0.75`). Only the number `14` vs `30` changed, which isn't enough to drop the ratio below `0.75`. Similarly, MiniLM cosine similarity was `0.8548 >= 0.78` because swapping `30` to `14` barely shifts sentence meaning at a topic level.
+
+Both mistakes are exactly why cheap similarity checks need **guards** (checking numbers, negation, entities, etc.) — which we will design systematically from dev-set failures in Phases 5–6!
+
+### (b) 5 Interview Questions & Model Answers
+1. **Why can Tier 1 (Lexical) emit `SUPPORTED`, while NEVER emitting `UNSUPPORTED`?**
+   High word overlap is a strong signal that the same statement appears in the source (once guards protect against flipped numbers/negation), whereas *low* word overlap often happens on valid paraphrases using synonyms. Marking low overlap `UNSUPPORTED` would create lots of false hallucinations.
+2. **Why can Tier 2 (Embedding) emit `SUPPORTED` and `UNSUPPORTED`, yet NEVER emit `CONTRADICTED`?**
+   Cosine similarity measures semantic relatedness, not logical agreement. Two opposite sentences (*"Gift cards are refundable"* vs *"Gift cards are non-refundable"*) share almost the exact same topic and vocabulary, so they have *high* cosine similarity (`0.84`) rather than low similarity. Detecting contradiction requires NLI or an LLM judge.
+3. **Why did a 2-sentence sliding window (`refund_policy::s0-1`) fool the lexical tier on `c1`?**
+   A multi-sentence window puts words from two separate sentences into one bag of words. So `"refund"` from sentence 0 and `"Digital gift cards"` from sentence 1 satisfied all 4 stems of the claim even though sentence 1 actually said `"non-refundable"`.
+4. **What is the routing invariant in `CascadePipeline`, and why test it explicitly?**
+   Once any tier returns `DECIDED`, later tiers—especially `llm_judge`—must never be called. Testing this with a `SpyLLMJudgeTier` guarantees our cost savings are real and prevents accidental double-calling bugs.
+5. **How does the `Tier` interface let you add a new check (like an NLI cross-encoder) cleanly?**
+   Every tier implements one method `decide(claim, evidence_index, context) -> TierOutcome` (`DECIDED` or `ABSTAIN`). Registering the new tier in `TIER_REGISTRY` and adding its name to `configs/default.yaml` inserts it into the cascade without touching `CascadePipeline`.
+
+### (c) Glossary
+- **Lexical coverage**: The fraction of a claim's stemmed content words that appear anywhere in a candidate evidence unit (`|claim_stems ∩ unit_stems| / |claim_stems|`).
+- **Routing invariant**: A rule that must always hold in how requests flow through the cascade (e.g., an earlier `DECIDED` never reaches the LLM; lexical never emits `UNSUPPORTED`).
+- **Polarity / Negation blindness**: When bag-of-words or dense embeddings score two opposite statements highly because they share the same topic words while differing only in `not` / `non-`.
+- **Uncertain band (`t_emb_low` to `t_emb_high`)**: The middle similarity range (`0.35` to `0.78`) where embedding similarity is too ambiguous to accept or reject safely, so the claim escalates to the LLM judge.
+- **Registry pattern**: Mapping tier names in config (`"lexical"`, `"embedding"`, `"llm_judge"`) to constructor functions in a dictionary so new tiers plug in without `if/elif` changes to the pipeline loop.
