@@ -1,4 +1,4 @@
-"""CSV export/import and JSONL persistence helpers for human label review."""
+"""CSV export/import, JSONL persistence, and summary helpers for human label review."""
 
 from __future__ import annotations
 
@@ -24,6 +24,8 @@ CSV_COLUMNS = [
     "perturbation_type",
     "evidence_hint",
     "human_reviewed",
+    "discarded",
+    "discard_reason",
     "review_note",
 ]
 
@@ -34,7 +36,12 @@ def _read_jsonl(path: Path) -> list[dict]:
     rows = []
     for line in path.read_text(encoding="utf-8").splitlines():
         if line.strip():
-            rows.append(json.loads(line))
+            row = json.loads(line)
+            row.setdefault("discarded", False)
+            row.setdefault("discard_reason", "")
+            row.setdefault("review_note", "")
+            row.setdefault("human_reviewed", False)
+            rows.append(row)
     return rows
 
 
@@ -47,13 +54,17 @@ def _write_jsonl_atomic(path: Path, rows: list[dict]) -> None:
     os.replace(tmp, path)
 
 
-def load_dataset_rows(split: str = "all") -> list[dict]:
+def load_dataset_rows(split: str = "all", *, exclude_discarded: bool = False) -> list[dict]:
     """Load dataset rows for 'dev', 'test', or 'all'."""
     if split == "dev":
-        return _read_jsonl(DEV_PATH)
-    if split == "test":
-        return _read_jsonl(TEST_PATH)
-    return _read_jsonl(DEV_PATH) + _read_jsonl(TEST_PATH)
+        rows = _read_jsonl(DEV_PATH)
+    elif split == "test":
+        rows = _read_jsonl(TEST_PATH)
+    else:
+        rows = _read_jsonl(DEV_PATH) + _read_jsonl(TEST_PATH)
+    if exclude_discarded:
+        return [r for r in rows if not r.get("discarded", False)]
+    return rows
 
 
 def save_dataset_rows(rows: list[dict]) -> None:
@@ -92,6 +103,7 @@ def import_csv_text(csv_text: str) -> dict[str, int]:
     reader = csv.DictReader(csv_text.splitlines())
     updated = 0
     flipped = 0
+    discarded_count = 0
     for rec in reader:
         cid = rec.get("claim_id", "").strip()
         if cid not in by_id:
@@ -100,11 +112,16 @@ def import_csv_text(csv_text: str) -> dict[str, int]:
         if new_label not in VALID_LABELS:
             raise ValueError(f"Invalid label '{new_label}' for claim_id '{cid}'.")
         row = by_id[cid]
-        reviewed = _parse_bool(rec.get("human_reviewed", "")) or (new_label != row["label"])
-        if new_label != row.get("machine_label"):
+        is_discarded = _parse_bool(rec.get("discarded", ""))
+        reviewed = _parse_bool(rec.get("human_reviewed", "")) or is_discarded or (new_label != row["label"])
+        if not is_discarded and new_label != row.get("machine_label"):
             flipped += 1
+        if is_discarded:
+            discarded_count += 1
         row["label"] = new_label
         row["human_reviewed"] = reviewed
+        row["discarded"] = is_discarded
+        row["discard_reason"] = rec.get("discard_reason", "")
         row["review_note"] = rec.get("review_note", "")
         updated += 1
 
@@ -115,6 +132,7 @@ def import_csv_text(csv_text: str) -> dict[str, int]:
         "reviewed_total": reviewed_total,
         "total_rows": len(all_rows),
         "flipped_from_machine": flipped,
+        "discarded": discarded_count,
     }
 
 
@@ -123,14 +141,31 @@ def import_csv(csv_path: Path = DEFAULT_CSV_PATH) -> dict[str, int]:
     return import_csv_text(csv_path.read_text(encoding="utf-8"))
 
 
-def review_stats() -> dict[str, dict[str, int]]:
-    """Summarize review progress across dev and test splits."""
-    stats: dict[str, dict[str, int]] = {}
+def review_summary() -> dict[str, dict[str, int]]:
+    """Compute README-ready review summary per split and overall."""
+    summary: dict[str, dict[str, int]] = {}
     for split in ("dev", "test"):
         rows = load_dataset_rows(split)
         reviewed = sum(1 for r in rows if r.get("human_reviewed"))
-        stats[split] = {"total": len(rows), "reviewed": reviewed, "remaining": len(rows) - reviewed}
-    return stats
+        discarded = sum(1 for r in rows if r.get("discarded"))
+        flipped = sum(
+            1
+            for r in rows
+            if r.get("human_reviewed") and not r.get("discarded") and r.get("label") != r.get("machine_label")
+        )
+        summary[split] = {
+            "total": len(rows),
+            "reviewed": reviewed,
+            "flipped": flipped,
+            "discarded": discarded,
+            "active": len(rows) - discarded,
+        }
+
+    summary["total"] = {
+        key: summary["dev"][key] + summary["test"][key]
+        for key in ("total", "reviewed", "flipped", "discarded", "active")
+    }
+    return summary
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -145,6 +180,7 @@ def main(argv: list[str] | None = None) -> int:
     imp.add_argument("--csv", default=str(DEFAULT_CSV_PATH))
 
     sub.add_parser("stats", help="Print review completion counts.")
+    sub.add_parser("summary", help="Print README-ready review summary per split.")
 
     args = parser.parse_args(argv)
     if args.command == "export":
@@ -155,8 +191,8 @@ def main(argv: list[str] | None = None) -> int:
         res = import_csv(Path(args.csv))
         print(json.dumps(res, indent=2))
         return 0
-    if args.command == "stats":
-        print(json.dumps(review_stats(), indent=2))
+    if args.command in {"stats", "summary"}:
+        print(json.dumps(review_summary(), indent=2))
         return 0
     return 1
 

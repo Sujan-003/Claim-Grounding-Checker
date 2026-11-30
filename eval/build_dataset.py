@@ -321,6 +321,8 @@ def build_dataset(*, config_path: str | None = None, offline: bool = False, forc
                     "perturbation_type": item.perturbation_type,
                     "evidence_hint": item.evidence_hint.strip(),
                     "human_reviewed": False,
+                    "discarded": False,
+                    "discard_reason": "",
                     "review_note": "",
                     "dataset_version": cfg.project.dataset_version,
                     "generator_model": model_id,

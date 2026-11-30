@@ -15,7 +15,7 @@ from eval.review_labels import (
     export_csv,
     import_csv_text,
     load_dataset_rows,
-    review_stats,
+    review_summary,
     save_dataset_rows,
 )
 from groundcheck.rubric import LABELING_RUBRIC
@@ -35,12 +35,22 @@ def _load_sources() -> tuple[dict[str, dict], dict[str, str]]:
     return meta_by_id, texts
 
 
-def _update_claim(claim_id: str, new_label: str, note: str) -> None:
+def _update_claim(
+    claim_id: str,
+    *,
+    new_label: str | None = None,
+    note: str = "",
+    discarded: bool = False,
+    discard_reason: str = "",
+) -> None:
     rows = load_dataset_rows("all")
     for row in rows:
         if row["claim_id"] == claim_id:
-            row["label"] = new_label
+            if new_label is not None:
+                row["label"] = new_label
             row["human_reviewed"] = True
+            row["discarded"] = discarded
+            row["discard_reason"] = discard_reason.strip() if discarded else ""
             row["review_note"] = note
             break
     save_dataset_rows(rows)
@@ -56,21 +66,24 @@ def main() -> None:
         return
 
     source_meta, source_texts = _load_sources()
-    stats = review_stats()
+    summary = review_summary()
 
     with st.sidebar:
-        st.subheader("Progress")
+        st.subheader("Progress (Dev vs Test)")
         for sp in ("dev", "test"):
-            s = stats[sp]
+            s = summary[sp]
             pct = (s["reviewed"] / s["total"]) if s["total"] else 0.0
-            st.write(f"**{sp.upper()}**: {s['reviewed']} / {s['total']} reviewed")
+            st.write(
+                f"**{sp.upper()}**: {s['reviewed']} / {s['total']} reviewed "
+                f"(flipped: {s['flipped']}, discarded: {s['discarded']})"
+            )
             st.progress(pct)
 
         st.divider()
         split_filter = st.selectbox("Split", ["all", "dev", "test"], index=0)
         queue_filter = st.selectbox(
             "Queue",
-            ["Unreviewed only", "All claims", "Flipped from machine"],
+            ["Unreviewed only", "All claims", "Flipped from machine", "Discarded only"],
             index=0,
         )
         ptypes = sorted({r["perturbation_type"] for r in all_rows})
@@ -85,10 +98,9 @@ def main() -> None:
         if st.button("Save review_export.csv to disk"):
             n = export_csv(DEFAULT_CSV_PATH, split="all")
             st.success(f"Wrote {n} rows to {DEFAULT_CSV_PATH}")
-        csv_text = DEFAULT_CSV_PATH.read_text(encoding="utf-8") if DEFAULT_CSV_PATH.exists() else ""
-        if not csv_text:
+        if not DEFAULT_CSV_PATH.exists():
             export_csv(DEFAULT_CSV_PATH, split="all")
-            csv_text = DEFAULT_CSV_PATH.read_text(encoding="utf-8")
+        csv_text = DEFAULT_CSV_PATH.read_text(encoding="utf-8") if DEFAULT_CSV_PATH.exists() else ""
         st.download_button(
             "Download CSV",
             data=csv_text,
@@ -107,7 +119,13 @@ def main() -> None:
     if queue_filter == "Unreviewed only":
         filtered = [r for r in filtered if not r.get("human_reviewed")]
     elif queue_filter == "Flipped from machine":
-        filtered = [r for r in filtered if r.get("label") != r.get("machine_label")]
+        filtered = [
+            r
+            for r in filtered
+            if not r.get("discarded") and r.get("label") != r.get("machine_label")
+        ]
+    elif queue_filter == "Discarded only":
+        filtered = [r for r in filtered if r.get("discarded")]
     if ptype_filter != "All":
         filtered = [r for r in filtered if r["perturbation_type"] == ptype_filter]
 
@@ -125,7 +143,11 @@ def main() -> None:
             st.session_state.review_idx = max(0, idx - 1)
             st.rerun()
     with nav2:
-        idx = st.slider("Claim in queue", 0, len(filtered) - 1, idx)
+        if len(filtered) > 1:
+            idx = st.slider("Claim in queue", 0, len(filtered) - 1, idx)
+        else:
+            st.caption("Showing 1 / 1 matching claim")
+            idx = 0
         st.session_state.review_idx = idx
     with nav3:
         if st.button("Next", disabled=idx >= len(filtered) - 1):
@@ -153,8 +175,14 @@ def main() -> None:
         )
 
     with right_col:
-        reviewed_badge = "REVIEWED" if item.get("human_reviewed") else "UNREVIEWED"
-        st.subheader(f"Claim `{item['claim_id']}` — {reviewed_badge}")
+        if item.get("discarded"):
+            status_badge = "DISCARDED"
+        elif item.get("human_reviewed"):
+            status_badge = "REVIEWED"
+        else:
+            status_badge = "UNREVIEWED"
+
+        st.subheader(f"Claim `{item['claim_id']}` — {status_badge}")
         st.info(item["claim"])
 
         m1, m2, m3 = st.columns(3)
@@ -170,20 +198,33 @@ def main() -> None:
             value=item.get("review_note", ""),
             key=f"note_{item['claim_id']}",
         )
+        discard_reason = st.text_input(
+            "Discard reason (used if clicking Discard)",
+            value=item.get("discard_reason", "") or "ambiguous wording / unclear ground truth",
+            key=f"discard_reason_{item['claim_id']}",
+        )
 
         st.markdown("#### Decision")
-        b0, b1, b2, b3 = st.columns(4)
+        b0, b1, b2, b3, b4 = st.columns(5)
         if b0.button(f"Accept ({item['machine_label']})", type="primary", use_container_width=True):
-            _update_claim(item["claim_id"], item["machine_label"], note)
+            _update_claim(item["claim_id"], new_label=item["machine_label"], note=note, discarded=False)
             st.rerun()
         if b1.button("SUPPORTED", use_container_width=True):
-            _update_claim(item["claim_id"], "SUPPORTED", note)
+            _update_claim(item["claim_id"], new_label="SUPPORTED", note=note, discarded=False)
             st.rerun()
         if b2.button("UNSUPPORTED", use_container_width=True):
-            _update_claim(item["claim_id"], "UNSUPPORTED", note)
+            _update_claim(item["claim_id"], new_label="UNSUPPORTED", note=note, discarded=False)
             st.rerun()
         if b3.button("CONTRADICTED", use_container_width=True):
-            _update_claim(item["claim_id"], "CONTRADICTED", note)
+            _update_claim(item["claim_id"], new_label="CONTRADICTED", note=note, discarded=False)
+            st.rerun()
+        if b4.button("Discard (ambiguous)", use_container_width=True):
+            _update_claim(
+                item["claim_id"],
+                note=note,
+                discarded=True,
+                discard_reason=discard_reason,
+            )
             st.rerun()
 
         with st.expander("Show Labeling Rubric"):

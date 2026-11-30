@@ -13,7 +13,13 @@ from eval.build_dataset import (
     _rule_changed_number,
     _rule_flipped_negation,
 )
-from eval.review_labels import CSV_COLUMNS, export_csv, import_csv_text, load_dataset_rows
+from eval.review_labels import (
+    CSV_COLUMNS,
+    export_csv,
+    import_csv_text,
+    load_dataset_rows,
+    review_summary,
+)
 
 
 def test_source_corpus_requirements() -> None:
@@ -102,16 +108,28 @@ def test_csv_review_round_trip(tmp_path: Path, monkeypatch) -> None:
     csv_lines = csv_path.read_text(encoding="utf-8").splitlines()
     assert csv_lines[0] == ",".join(CSV_COLUMNS)
 
-    # Flip s1::c00 from SUPPORTED -> CONTRADICTED and mark s2::c00 reviewed
+    # Flip s1::c00 from SUPPORTED -> CONTRADICTED and discard s2::c00 as ambiguous
     updated_csv = csv_lines[0] + "\n"
     updated_csv += csv_lines[1].replace(",SUPPORTED,SUPPORTED,", ",CONTRADICTED,SUPPORTED,") + "\n"
-    updated_csv += csv_lines[2].replace(",False,", ",True,") + "\n"
+    # s2::c00: mark human_reviewed=True, discarded=True, discard_reason=ambiguous
+    updated_csv += csv_lines[2].replace(",False,False,,", ",True,True,ambiguous,") + "\n"
 
     summary = import_csv_text(updated_csv)
     assert summary["updated_rows"] == 2
     assert summary["reviewed_total"] == 2
     assert summary["flipped_from_machine"] == 1
+    assert summary["discarded"] == 1
 
     reloaded_dev = rl.load_dataset_rows("dev")
     assert reloaded_dev[0]["label"] == "CONTRADICTED"
     assert reloaded_dev[0]["human_reviewed"] is True
+    assert reloaded_dev[0]["discarded"] is False
+
+    # Discarded claims are excluded when exclude_discarded=True
+    assert len(rl.load_dataset_rows("test", exclude_discarded=False)) == 1
+    assert len(rl.load_dataset_rows("test", exclude_discarded=True)) == 0
+
+    rep = review_summary()
+    assert rep["dev"] == {"total": 1, "reviewed": 1, "flipped": 1, "discarded": 0, "active": 1}
+    assert rep["test"] == {"total": 1, "reviewed": 1, "flipped": 0, "discarded": 1, "active": 0}
+    assert rep["total"] == {"total": 2, "reviewed": 2, "flipped": 1, "discarded": 1, "active": 1}
