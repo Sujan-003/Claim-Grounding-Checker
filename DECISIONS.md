@@ -51,3 +51,17 @@
 - **Decision**: Wrap retrieved source passages in `<untrusted_evidence><evidence_unit id="...">...</evidence_unit></untrusted_evidence>` tags and verify in Python that `quote` is an exact character-for-character substring of a provided evidence unit (retrying once on failure, otherwise flagging `quote_verified=False`).
 - **Why**: Source passages in RAG systems come from external documents and could contain prompt injections. Explicit XML delimiters plus system instructions separate data from instructions, while verbatim quote verification catches hallucinated citations instead of blindly trusting LLM output.
 - **Alternatives rejected**: Plain concatenated evidence text without delimiters; accepting paraphrased quotes without verification.
+
+## D009 — Final Judge & Generator Model Selection (`2026-11-30`)
+- **Decision**:
+  - `judge_model`: `gemini-3.5-flash-lite`
+  - `generator_model`: `gemini-3.6-flash`
+  - `max_output_tokens`: `1024` (after observing `gemini-3.6-flash` consumes ~227 thinking tokens on a trivial JSON call, which truncates at `64`).
+- **Verification (`2026-11-30`)**:
+  - `make models` returned `PASS` for both `gemini-3.5-flash-lite` and `gemini-3.6-flash`.
+  - Live single-call smoke checks succeeded with `0` retries on both models (`gemini-3.5-flash-lite` and `gemini-3.6-flash`).
+- **Reasons**:
+  1. `gemini-3.8-flash` repeatedly returned HTTP `503 UNAVAILABLE` ("experiencing high demand") and `504` timeouts during Phase 2 smoke testing.
+  2. Spreading workload across two distinct models helps stay within free-tier per-model rate limits.
+  3. Keeping the dataset generator (`gemini-3.6-flash`) distinct from the judge (`gemini-3.5-flash-lite`) avoids self-preference bias.
+- **Trade-off**: A lite judge (`gemini-3.5-flash-lite`) may be slightly weaker on subtle semantic contradictions or nuanced paraphrases than a larger Flash model. We accept this trade-off for reliable availability and low latency, and keep both IDs configurable in `configs/default.yaml`.

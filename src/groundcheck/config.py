@@ -21,10 +21,10 @@ class ProjectConfig(BaseModel):
 
 class LLMConfig(BaseModel):
     provider: Literal["gemini", "fake"] = "gemini"
-    judge_model: str = "gemini-3.8-flash"
-    generator_model: str = "gemini-3.5-flash-lite"
+    judge_model: str = "gemini-3.5-flash-lite"
+    generator_model: str = "gemini-3.6-flash"
     temperature: float = Field(default=0.0, ge=0.0, le=2.0)
-    max_output_tokens: int = Field(default=512, gt=0)
+    max_output_tokens: int = Field(default=1024, gt=0)
     concurrency: int = Field(default=2, ge=1)
     max_retries: int = Field(default=5, ge=0)
     base_backoff_seconds: float = Field(default=1.0, gt=0.0)

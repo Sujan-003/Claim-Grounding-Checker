@@ -10,8 +10,8 @@ from groundcheck.evidence import build_evidence_units
 def test_default_config_loads_and_hashes_deterministically() -> None:
     cfg1 = load_config()
     cfg2 = load_config()
-    assert cfg1.llm.judge_model == "gemini-3.8-flash"
-    assert cfg1.llm.generator_model == "gemini-3.5-flash-lite"
+    assert cfg1.llm.judge_model == "gemini-3.5-flash-lite"
+    assert cfg1.llm.generator_model == "gemini-3.6-flash"
     assert cfg1.guards.enabled is False
     assert config_hash(cfg1) == config_hash(cfg2)
 
