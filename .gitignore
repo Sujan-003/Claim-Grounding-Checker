@@ -8,4 +8,10 @@ dist/
 .pytest_cache/
 .cache/
 .DS_Store
+LEARNING_NOTES.md
+*.npy
+*.pt
+*.bin
+*.safetensors
+*.onnx
 eval/data/review_export.csv
