@@ -24,3 +24,18 @@
 - **Decision**: Write all tier routing, caching, retries, and evaluation logic by hand in `src/groundcheck/` with zero UI or LangChain/LlamaIndex dependencies.
 - **Why**: Full transparency for interview explanations, deterministic testability, and clean separation between `groundcheck` core, CLI, evaluation, and Streamlit UI.
 - **Alternatives rejected**: LangChain / LlamaIndex chains (hide control flow, complicate caching and exact token/call accounting).
+
+## D004 — Rule-Based Claim Splitting by Default (2026-11-30)
+- **Decision**: Default to a deterministic rule-based claim splitter (`split_claims_rule_based`) using `pysbd` (with regex fallback) plus verb-aware conjunction/semicolon splitting; keep LLM decomposition optional (`use_llm_claim_decomposer: false`).
+- **Why**: Using an LLM to split claims on every answer would add an unavoidable LLM call to every check, eating into the cascade's cost savings. Verb-aware splitting handles compound clauses (`"X costs $10, and it includes support"`) without breaking noun-phrase lists (`"laptops, tablets, and phones"`).
+- **Alternatives rejected**: Always calling an LLM to decompose claims (defeats zero-LLM cheap checking); splitting blindly on every `"and"` (corrupts lists inside noun phrases).
+
+## D005 — Disk-Cached Embeddings & LLM Responses + Cost Accounting (2026-11-30)
+- **Decision**: Cache every embedding vector (`SHA256(model + text)`) and every LLM JSON response (`SHA256(provider + model + prompt + params)`) atomically on disk, and only increment `llm_calls` on uncached calls while tracking `cache_hits` separately.
+- **Why**: Makes sweeps and re-evaluations instant and free on repeat inputs, protects free-tier rate limits (`concurrency: 2`, `Retry-After` + exponential backoff), and keeps cost accounting honest by distinguishing real API calls from cache hits and `usage_metadata` tokens from `chars/4` estimates.
+- **Alternatives rejected**: In-memory-only caching (lost between runs); counting cached hits as real LLM calls or hiding token estimation sources.
+
+## D006 — Standard Stopwords List Includes Negation Words in Phase 1 (2026-11-30)
+- **Decision**: Keep standard English function words (`not`, `no`, `never`, etc.) in `STOPWORDS` used by `content_stems`, rather than special-casing negation inside the stemmer.
+- **Why**: Keeps the lexical overlap baseline honest and exposes real negation-blindness failures in Phase 5, which we then solve explicitly and measurably with guards in Phase 6.
+- **Alternatives rejected**: Mixing guard logic into tokenization in Phase 1 (would invalidate the guard-free cascade baseline).
